@@ -15,7 +15,7 @@ export default function Hero({ onSelectCapability }: Props) {
   const links = [
     PROFILE.github ? { href: PROFILE.github, label: "GitHub ↗" } : null,
     PROFILE.linkedin ? { href: PROFILE.linkedin, label: "LinkedIn ↗" } : null,
-  ].filter((x): x is { href: string; label: string } => x !== null);
+  ].filter((x) => x !== null);
 
   function activateNode(key: string) {
     const isLeadership = key === "leadership";
