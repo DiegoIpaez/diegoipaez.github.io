@@ -60,9 +60,9 @@ export default function Hero({ onSelectCapability }: Props) {
           Abierto a freelance y consultoras · Remoto, híbrido o reubicación
         </p>
         <p className="hero-intro">
-          Casi 5 años construyendo productos web, mobile y de IA. Desde 2024
-          lidero equipos de hasta 10 personas en Rolling Code Studio, sin dejar
-          de escribir código.
+          Más de 4 años de experiencia en consultoría de software, desarrollando
+          sistemas web, móviles y de inteligencia artificial para clientes de
+          distintas industrias.
         </p>
         <div className="hero-actions">
           <a className="button primary" href="#experiencia">
