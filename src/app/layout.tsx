@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+import type { Viewport } from "next";
 import { DM_Mono, DM_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
@@ -19,12 +19,6 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
-
-export const metadata: Metadata = {
-  title: "Diego Páez — Tech Lead & Full Stack Developer",
-  description:
-    "Diego Páez — Tech Lead y desarrollador full stack. Análisis, arquitectura y desarrollo de productos web, mobile y soluciones con IA.",
-};
 
 export const viewport: Viewport = {
   width: "device-width",

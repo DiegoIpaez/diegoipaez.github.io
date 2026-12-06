@@ -8,10 +8,6 @@ export default function Approach() {
             De la complejidad a{" "}
             <span style={{ color: "var(--accent)" }}>la claridad.</span>
           </h2>
-          <h2>
-            De la complejidad a{" "}
-            <span style={{ color: "var(--accent)" }}>la claridad.</span>
-          </h2>
         </div>
         <p className="reveal">
           Liderar no es alejarse del código. Es entender el contexto, dar

@@ -1,4 +1,18 @@
-export default function Capabilities() {
+import {
+  CAPABILITIES,
+  CAPABILITY_ORDER,
+  type CapabilityKey,
+} from "../utils/constants/capabilities.constant";
+
+type Props = {
+  selected: CapabilityKey;
+  onSelect: (key: CapabilityKey) => void;
+};
+
+export default function Capabilities({ selected, onSelect }: Props) {
+  const item = CAPABILITIES[selected];
+  const index = CAPABILITY_ORDER.indexOf(selected) + 1;
+
   return (
     <section className="section" id="capacidades">
       <div className="section-header">
@@ -21,90 +35,35 @@ export default function Capabilities() {
           role="group"
           aria-label="Áreas de conocimiento"
         >
-          <button
-            className="capability-tab"
-            data-capability="architecture"
-            aria-pressed="true"
-          >
-            <span className="number mono">01</span>
-            <strong>Análisis & arquitectura</strong>
-            <span className="plus">↗</span>
-          </button>
-          <button
-            className="capability-tab"
-            data-capability="backend"
-            aria-pressed="false"
-          >
-            <span className="number mono">02</span>
-            <strong>Backend engineering</strong>
-            <span className="plus">↗</span>
-          </button>
-          <button
-            className="capability-tab"
-            data-capability="frontend"
-            aria-pressed="false"
-          >
-            <span className="number mono">03</span>
-            <strong>Frontend development</strong>
-            <span className="plus">↗</span>
-          </button>
-          <button
-            className="capability-tab"
-            data-capability="mobile"
-            aria-pressed="false"
-          >
-            <span className="number mono">04</span>
-            <strong>Mobile applications</strong>
-            <span className="plus">↗</span>
-          </button>
-          <button
-            className="capability-tab"
-            data-capability="data"
-            aria-pressed="false"
-          >
-            <span className="number mono">05</span>
-            <strong>Datos & integraciones</strong>
-            <span className="plus">↗</span>
-          </button>
-          <button
-            className="capability-tab"
-            data-capability="ai"
-            aria-pressed="false"
-          >
-            <span className="number mono">06</span>
-            <strong>IA aplicada</strong>
-            <span className="plus">↗</span>
-          </button>
-          <button
-            className="capability-tab"
-            data-capability="leadership"
-            aria-pressed="false"
-          >
-            <span className="number mono">07</span>
-            <strong>Liderazgo técnico</strong>
-            <span className="plus">↗</span>
-          </button>
+          {CAPABILITY_ORDER.map((key, i) => (
+            <button
+              key={key}
+              className="capability-tab"
+              data-capability={key}
+              aria-pressed={selected === key}
+              onClick={() => onSelect(key)}
+              type="button"
+            >
+              <span className="number mono">{String(i + 1).padStart(2, "0")}</span>
+              <strong>{CAPABILITIES[key].title}</strong>
+              <span className="plus">↗</span>
+            </button>
+          ))}
         </div>
         <article className="capability-detail reveal" aria-live="polite">
           <div className="detail-index mono" id="capabilityIndex">
-            AREA 01 / 07
+            {`AREA ${String(index).padStart(2, "0")} / 07`}
           </div>
-          <h3 id="capabilityTitle">Análisis & arquitectura</h3>
-          <p id="capabilityDescription">
-            Traduzco necesidades de negocio en soluciones técnicas. Participo en
-            relevamientos, análisis funcional y técnico, modelado de datos y
-            definición de estructuras que puedan evolucionar sin complejidad
-            innecesaria.
-          </p>
+          <h3 id="capabilityTitle">{item.title}</h3>
+          <p id="capabilityDescription">{item.description}</p>
           <div className="tags" id="capabilityTags">
-            <span>ANÁLISIS FUNCIONAL</span>
-            <span>DDD-LITE</span>
-            <span>MODELADO</span>
-            <span>YAGNI</span>
+            {item.tags.map((tag) => (
+              <span key={tag}>{tag}</span>
+            ))}
           </div>
           <div className="detail-footer mono">
             <span>CONNECTED DISCIPLINES</span>
-            <span id="capabilityConnections">PRODUCT · BACKEND · DATA</span>
+            <span id="capabilityConnections">{item.connections}</span>
           </div>
         </article>
       </div>
