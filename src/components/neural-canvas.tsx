@@ -36,6 +36,7 @@ export default function NeuralCanvas() {
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      accentRgb = readAccent();
       points = Array.from(
         { length: Math.min(32, Math.max(18, Math.floor(width / 16))) },
         () => ({
@@ -57,6 +58,14 @@ export default function NeuralCanvas() {
       pointer.x = -1000;
       pointer.y = -1000;
     };
+
+    const readAccent = () => {
+      const raw = getComputedStyle(document.documentElement)
+        .getPropertyValue("--accent-rgb")
+        .trim();
+      return raw || "40, 89, 232";
+    };
+    let accentRgb = readAccent();
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
@@ -80,14 +89,14 @@ export default function NeuralCanvas() {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(40,89,232,${(1 - d / 100) * 0.12})`;
+            ctx.strokeStyle = `rgba(${accentRgb},${(1 - d / 100) * 0.12})`;
             ctx.lineWidth = 0.7;
             ctx.stroke();
           }
         }
         ctx.beginPath();
         ctx.arc(p.x, p.y, 1.3, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(40,89,232,.28)";
+        ctx.fillStyle = `rgba(${accentRgb},0.28)`;
         ctx.fill();
       }
       frameId = requestAnimationFrame(draw);

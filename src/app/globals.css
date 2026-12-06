@@ -1,21 +1,67 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   color-scheme: light;
   --bg: #f4f3ef;
+  --bg-elevated: #fbfaf7;
   --surface: #fbfaf7;
+  --surface-soft: rgba(255, 255, 255, 0.34);
   --ink: #171b1d;
   --muted: #687174;
   --quiet: #92999a;
   --line: #d9ddda;
   --line-strong: #b9c2be;
   --accent: #2859e8;
+  --accent-rgb: 40, 89, 232;
   --accent-soft: #e8edff;
+  --accent-contrast: #ffffff;
+  --status-ok: #3a9b71;
   --mint: #b9e8d9;
+  --grid-line: rgba(23, 27, 29, 0.12);
+  --visual-ring: rgba(23, 27, 29, 0.1);
+  --visual-ring-accent: rgba(40, 89, 232, 0.19);
+  --dock-bg: rgba(251, 250, 247, 0.82);
+  --dock-highlight: rgba(255, 255, 255, 0.7);
+  --dock-shadow: 0 18px 40px -22px rgba(23, 27, 29, 0.45);
+  --hover-bg: rgba(23, 27, 29, 0.045);
+  --card-shadow: 0 18px 45px rgba(30, 37, 37, 0.07);
+  --scrollbar-thumb: #b9c2be;
+  --scrollbar-thumb-hover: #92999a;
   --display: "Space Grotesk", "DM Sans", sans-serif;
   --body: "DM Sans", system-ui, sans-serif;
   --mono: "DM Mono", ui-monospace, monospace;
   --max: 1160px;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #14181a;
+  --bg-elevated: #1b2022;
+  --surface: #1c2123;
+  --surface-soft: rgba(255, 255, 255, 0.04);
+  --ink: #eceae7;
+  --muted: #a6aeaf;
+  --quiet: #7f888a;
+  --line: #2a3133;
+  --line-strong: #3a4446;
+  --accent: #6f93ff;
+  --accent-rgb: 111, 147, 255;
+  --accent-soft: rgba(111, 147, 255, 0.14);
+  --accent-contrast: #f4f3ef;
+  --status-ok: #5ecb96;
+  --mint: #2f6f5e;
+  --grid-line: rgba(236, 234, 231, 0.08);
+  --visual-ring: rgba(236, 234, 231, 0.12);
+  --visual-ring-accent: rgba(111, 147, 255, 0.28);
+  --dock-bg: rgba(28, 33, 35, 0.84);
+  --dock-highlight: rgba(255, 255, 255, 0.06);
+  --dock-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.7);
+  --hover-bg: rgba(236, 234, 231, 0.06);
+  --card-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+  --scrollbar-thumb: #3a4446;
+  --scrollbar-thumb-hover: #5a6668;
 }
 
 * {
@@ -54,7 +100,7 @@ a {
 }
 ::selection {
   background: var(--accent);
-  color: white;
+  color: var(--accent-contrast);
 }
 .shell {
   width: min(var(--max), calc(100% - 72px));
@@ -78,59 +124,7 @@ a {
   transform: scaleX(var(--progress, 0));
   transform-origin: left;
 }
-.dock {
-  position: fixed;
-  z-index: 60;
-  left: 50%;
-  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  max-width: calc(100% - 24px);
-  padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(251, 250, 247, 0.82);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    0 18px 40px -22px rgba(23, 27, 29, 0.45);
-  --dock-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: var(--dock-filter);
-  backdrop-filter: var(--dock-filter);
-}
-.dock-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 15px;
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 500;
-  white-space: nowrap;
-  transition:
-    color 0.2s,
-    background-color 0.2s;
-}
-.dock-item:hover {
-  color: var(--ink);
-  background: rgba(23, 27, 29, 0.045);
-}
-.dock-item[aria-current] {
-  color: var(--accent);
-  background: var(--accent-soft);
-}
-.dock-icon {
-  width: 18px;
-  height: 18px;
-  flex: none;
-}
-.dock-label {
-  line-height: 1;
-}
+/* Dock styles live in `src/components/ui/floating-dock.tsx` (Tailwind classes). */
 
 /* Hero */
 .hero {
@@ -159,7 +153,7 @@ a {
   height: 7px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(40, 89, 232, 0.1);
+  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.12);
 }
 .hero h1 {
   margin: 0;
@@ -189,7 +183,7 @@ a {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #3a9b71;
+  background: var(--status-ok);
 }
 .hero-intro {
   max-width: 510px;
@@ -215,6 +209,7 @@ a {
   background: transparent;
   font-size: 12px;
   font-weight: 600;
+  cursor: pointer;
   transition:
     transform 0.2s,
     background 0.2s,
@@ -227,12 +222,13 @@ a {
 }
 .button.primary {
   background: var(--ink);
-  color: white;
+  color: var(--bg);
   border-color: var(--ink);
 }
 .button.primary:hover {
   background: var(--accent);
   border-color: var(--accent);
+  color: var(--accent-contrast);
 }
 .button .arrow {
   font-size: 15px;
@@ -271,7 +267,7 @@ a {
   position: absolute;
   width: 78%;
   aspect-ratio: 1;
-  border: 1px solid rgba(23, 27, 29, 0.1);
+  border: 1px solid var(--visual-ring);
   border-radius: 50%;
 }
 .hero-visual::after {
@@ -279,7 +275,7 @@ a {
   position: absolute;
   width: 58%;
   aspect-ratio: 1;
-  border: 1px solid rgba(40, 89, 232, 0.19);
+  border: 1px solid var(--visual-ring-accent);
   border-radius: 50%;
   transform: rotateX(68deg) rotateZ(-32deg);
 }
@@ -295,8 +291,8 @@ a {
   inset: 10%;
   opacity: 0.3;
   background-image:
-    linear-gradient(rgba(23, 27, 29, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(23, 27, 29, 0.12) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 30px 30px;
   mask-image: radial-gradient(ellipse, black 5%, transparent 72%);
 }
@@ -313,7 +309,7 @@ a {
 }
 .map-line {
   fill: none;
-  stroke: rgba(40, 89, 232, 0.35);
+  stroke: rgba(var(--accent-rgb), 0.35);
   stroke-width: 1.2;
   stroke-dasharray: 4 7;
   animation: dash 22s linear infinite;
@@ -354,7 +350,7 @@ a {
   rx: 6;
 }
 .map-center text {
-  fill: white;
+  fill: var(--bg);
   font: 500 12px var(--mono);
   letter-spacing: 0.08em;
   textAnchor: middle;
@@ -478,7 +474,7 @@ a {
 }
 .experience-item:hover {
   padding-inline: 14px;
-  background: rgba(255, 255, 255, 0.34);
+  background: var(--surface-soft);
 }
 .experience-number {
   color: var(--quiet);
@@ -624,7 +620,7 @@ a {
 .project-card:hover {
   transform: translateY(-4px);
   border-color: var(--line-strong);
-  box-shadow: 0 18px 45px rgba(30, 37, 37, 0.07);
+  box-shadow: var(--card-shadow);
 }
 .project-head {
   display: flex;
@@ -638,7 +634,7 @@ a {
   display: grid;
   place-items: center;
   margin: 22px 0 27px;
-  border: 1px solid rgba(40, 89, 232, 0.3);
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
   color: var(--accent);
   font: 500 19px var(--mono);
   position: relative;
@@ -648,7 +644,7 @@ a {
   content: "";
   position: absolute;
   inset: 8px -8px -8px 8px;
-  border: 1px solid rgba(40, 89, 232, 0.15);
+  border: 1px solid rgba(var(--accent-rgb), 0.16);
   z-index: 0;
 }
 .project-symbol span {
@@ -847,28 +843,17 @@ a {
   .shell {
     width: calc(100% - 38px);
   }
-  .dock {
-    width: calc(100% - 20px);
-    max-width: 430px;
+  .theme-toggle {
     gap: 0;
-    padding: 5px;
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    padding: 0;
   }
-  .dock-item {
-    flex: 1 1 0;
-    min-width: 0;
-    flex-direction: column;
-    gap: 3px;
-    padding: 7px 2px 6px;
+  .theme-toggle-btn {
+    width: 30px;
+    height: 30px;
   }
-  .dock-icon {
-    width: 17px;
-    height: 17px;
-  }
-  .dock-label {
-    font: 500 9px/1 var(--mono);
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
+  .theme-toggle-icon {
+    width: 15px;
+    height: 15px;
   }
   .hero {
     padding-block: 80px 70px;
@@ -965,12 +950,6 @@ a {
   }
   .footer {
     flex-direction: column;
-  }
-}
-@media (max-width: 360px) {
-  .dock-label {
-    font-size: 7.5px;
-    letter-spacing: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

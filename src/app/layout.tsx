@@ -1,5 +1,6 @@
 import type { Viewport } from "next";
 import { DM_Mono, DM_Sans, Space_Grotesk } from "next/font/google";
+import ThemeProvider from "../components/theme-provider";
 import "./globals.css";
 
 const dmMono = DM_Mono({
@@ -24,13 +25,14 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f4f3ef",
+  themeColor: "#14181a",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
+      suppressHydrationWarning
       className={`
         ${dmMono.variable}
         ${dmSans.variable}
@@ -38,7 +40,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         h-full antialiased
       `}
     >
-      <body>{children}</body>
+      <body>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          disableTransitionOnChange
+        >
+          {children}
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

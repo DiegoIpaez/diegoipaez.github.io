@@ -1,6 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { useTheme } from "next-themes";
+import { FloatingDock } from "@/components/ui/floating-dock";
+
+const emptySubscribe = () => () => {};
 
 const NAV_ITEMS = [
   { href: "#inicio", label: "Inicio", icon: HomeIcon },
@@ -17,6 +21,8 @@ const SECTION_IDS = [
 
 export default function Dock() {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const { resolvedTheme, setTheme } = useTheme();
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
@@ -38,24 +44,31 @@ export default function Dock() {
     return () => observer.disconnect();
   }, []);
 
+  const isDark = !mounted || resolvedTheme !== "light";
+  const themeLabel = isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
+  const ThemeIcon = isDark ? MoonIcon : SunIcon;
+
   return (
-    <nav className="dock" aria-label="Navegación principal">
-      {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+    <FloatingDock
+      ariaLabel="Navegación principal"
+      items={NAV_ITEMS.map(({ href, label, icon: Icon }) => {
         const id = href.slice(1);
-        return (
-          <a
-            key={href}
-            href={href}
-            className="dock-item"
-            aria-current={activeId === id ? "location" : undefined}
-            onClick={() => setActiveId(id)}
-          >
-            <Icon className="dock-icon" aria-hidden="true" />
-            <span className="dock-label">{label}</span>
-          </a>
-        );
+        return {
+          title: label,
+          href,
+          icon: <Icon aria-hidden="true" />,
+          active: activeId === id,
+          onClick: () => setActiveId(id),
+        };
       })}
-    </nav>
+      actionItems={[
+        {
+          title: themeLabel,
+          icon: <ThemeIcon aria-hidden="true" />,
+          onClick: () => setTheme(isDark ? "light" : "dark"),
+        },
+      ]}
+    />
   );
 }
 
@@ -119,6 +132,23 @@ function MailIcon(props: IconProps) {
     <IconBase {...props}>
       <rect x="3" y="5.5" width="18" height="13" rx="2" />
       <path d="m3.8 7 8.2 6 8.2-6" />
+    </IconBase>
+  );
+}
+
+function SunIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="12" cy="12" r="3.5" />
+      <path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" />
+    </IconBase>
+  );
+}
+
+function MoonIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M14.5 3.5a7.5 7.5 0 1 0 6 10.3 6.2 6.2 0 0 1-6-10.3Z" />
     </IconBase>
   );
 }
