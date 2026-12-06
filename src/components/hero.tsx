@@ -55,7 +55,6 @@ export default function Hero({ onSelectCapability }: Props) {
           <span className="surname">Paez.</span>
         </h1>
         <p className="hero-role">Full Stack Developer · Tech Lead</p>
-        <div className="hero-status mono">Rolling Code Studio · GMT-3</div>
         <p className="hero-availability mono">
           Abierto a freelance y consultoras · Remoto, híbrido o reubicación
         </p>
@@ -73,7 +72,7 @@ export default function Hero({ onSelectCapability }: Props) {
           </a>
           <a
             className="button"
-            href="/assets/pdfs/cv-diego-ivan-paez.pdf"
+            href="/assets/documents/cv-diego-ivan-paez.pdf"
             download
           >
             Descargar CV <span className="arrow">↓</span>

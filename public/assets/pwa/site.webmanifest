@@ -1,0 +1,25 @@
+{
+    "id": "/",
+    "name": "Diego Paez — Full Stack Developer & Tech Lead",
+    "short_name": "Diego Paez",
+    "description": "Portfolio de Diego Paez, desarrollador Full Stack y Tech Lead.",
+    "start_url": "/",
+    "scope": "/",
+    "icons": [
+        {
+            "src": "/assets/icons/pwa/pwa-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/assets/icons/pwa/pwa-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ],
+    "theme_color": "#14181a",
+    "background_color": "#14181a",
+    "display": "standalone"
+}

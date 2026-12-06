@@ -18,7 +18,7 @@ const JSON_LD = {
       jobTitle: PROFILE.role,
       description: SEO.description,
       url: SITE_URL,
-      image: `${SITE_URL}/android-chrome-512x512.png`,
+      image: `${SITE_URL}/assets/icons/pwa/pwa-512x512.png`,
       email: `mailto:${PROFILE.email}`,
       sameAs: [PROFILE.github, PROFILE.linkedin],
       knowsAbout: [...SEO.knowsAbout],
