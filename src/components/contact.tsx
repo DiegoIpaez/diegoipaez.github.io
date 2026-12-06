@@ -36,9 +36,9 @@ export default function Contact() {
         </div>
         <div className="contact-side">
           <p>
-            Estoy abierto a conversar sobre desafíos técnicos, desarrollo de
-            productos y equipos que necesiten conectar visión de negocio con
-            ejecución.
+            Busco proyectos freelance o sumarme a una consultora como Full Stack
+            Developer o Tech Lead. Remoto, híbrido o presencial (me puedo
+            reubicar). Escribime.
           </p>
           <div className="contact-actions" id="contactActions">
             {PROFILE.email ? (

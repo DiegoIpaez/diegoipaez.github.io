@@ -10,9 +10,7 @@ export default function Experience() {
           </h2>
         </div>
         <p className="reveal">
-          Del desarrollo full stack al liderazgo técnico. Experiencia en
-          consultoría, productos web y mobile, integraciones y soluciones
-          aplicadas a necesidades reales.
+          Consultoría, productos web y mobile, integraciones e IA aplicada.
         </p>
       </div>
       <div className="experience-list">
@@ -20,51 +18,26 @@ export default function Experience() {
           <span className="experience-number mono">01</span>
           <div className="experience-role">
             <h3>Tech Lead</h3>
-            <p>Rolling Code Studio</p>
+            <p>Rolling Code Studio · 2024 – actualidad</p>
           </div>
           <p className="experience-description">
-            Coordinación técnica de proyectos, análisis funcional y técnico,
-            estimaciones, planificación, decisiones de arquitectura, revisiones
-            de código y acompañamiento de entregas.
+            Lidero un equipo de 5 a 10 personas (desarrollo, QA y diseño).
+            Análisis funcional y técnico, estimaciones, decisiones de
+            arquitectura, code review, pair programming y entregas con CI/CD
+            (GitHub Actions y Jenkins).
           </p>
           <span className="experience-arrow">↗</span>
         </article>
         <article className="experience-item reveal">
           <span className="experience-number mono">02</span>
           <div className="experience-role">
-            <h3>Full Stack Development</h3>
-            <p>Web applications & APIs</p>
+            <h3>Full Stack Developer</h3>
+            <p>Rolling Code Studio · mar 2022 – 2024</p>
           </div>
           <p className="experience-description">
-            Diseño y desarrollo de aplicaciones completas. Trabajo con
-            interfaces, servicios, APIs, bases de datos e integraciones, desde
-            el relevamiento hasta la puesta en producción.
-          </p>
-          <span className="experience-arrow">↗</span>
-        </article>
-        <article className="experience-item reveal">
-          <span className="experience-number mono">03</span>
-          <div className="experience-role">
-            <h3>Mobile Development</h3>
-            <p>Android & iOS</p>
-          </div>
-          <p className="experience-description">
-            Desarrollo y mantenimiento de aplicaciones móviles, integración con
-            capacidades nativas, notificaciones y preparación de versiones para
-            publicación en tiendas.
-          </p>
-          <span className="experience-arrow">↗</span>
-        </article>
-        <article className="experience-item reveal">
-          <span className="experience-number mono">04</span>
-          <div className="experience-role">
-            <h3>IA, datos y automatización</h3>
-            <p>Applied AI & Data</p>
-          </div>
-          <p className="experience-description">
-            Integración de LLM, RAG y agentes personalizados; experiencias con
-            visión por computadora y construcción de procesos ETL/ELT para
-            conectar y aprovechar información.
+            Aplicaciones web con MERN y PERN, luego mobile con Expo e Ionic,
+            con despliegue en Android e iOS. Ya organizaba proyectos y revisaba
+            código, lo que derivó en el rol de lead.
           </p>
           <span className="experience-arrow">↗</span>
         </article>

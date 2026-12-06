@@ -19,9 +19,7 @@ export default function Approach() {
         <article className="method-step reveal">
           <span className="num mono">01 / DISCOVER</span>
           <h3>Relevar</h3>
-          <p>
-            Entender el negocio, sus actores, reglas, restricciones y objetivos.
-          </p>
+          <p>Entender negocio, actores, reglas y objetivos.</p>
         </article>
         <article className="method-step reveal delay-1">
           <span className="num mono">02 / DESIGN</span>
@@ -31,12 +29,12 @@ export default function Approach() {
         <article className="method-step reveal delay-2">
           <span className="num mono">03 / BUILD</span>
           <h3>Construir</h3>
-          <p>Desarrollar, revisar, validar y coordinar entregas.</p>
+          <p>Desarrollar, revisar y coordinar entregas.</p>
         </article>
         <article className="method-step reveal delay-1">
           <span className="num mono">04 / EVOLVE</span>
           <h3>Evolucionar</h3>
-          <p>Mantener y mejorar sin sumar complejidad innecesaria.</p>
+          <p>Mantener y mejorar sin agregar complejidad que no aporta.</p>
         </article>
       </div>
       <div className="leadership-note reveal">
@@ -58,7 +56,7 @@ export default function Approach() {
             <span>CODE REVIEW</span>
             <span>CI / CD</span>
             <span>PRODUCT DELIVERY</span>
-            <span>MENTORING</span>
+            <span>PAIR PROGRAMMING Y ACOMPAÑAMIENTO</span>
           </div>
         </div>
       </div>

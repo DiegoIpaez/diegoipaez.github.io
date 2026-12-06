@@ -3,6 +3,7 @@ import {
   CAPABILITY_ORDER,
   type CapabilityKey,
 } from "../utils/constants/capabilities.constant";
+import { STACK } from "../utils/constants/stack.constant";
 
 type Props = {
   selected: CapabilityKey;
@@ -52,7 +53,7 @@ export default function Capabilities({ selected, onSelect }: Props) {
         </div>
         <article className="capability-detail reveal" aria-live="polite">
           <div className="detail-index mono" id="capabilityIndex">
-            {`AREA ${String(index).padStart(2, "0")} / 07`}
+            {`AREA ${String(index).padStart(2, "0")} / ${String(CAPABILITY_ORDER.length).padStart(2, "0")}`}
           </div>
           <h3 id="capabilityTitle">{item.title}</h3>
           <p id="capabilityDescription">{item.description}</p>
@@ -66,6 +67,21 @@ export default function Capabilities({ selected, onSelect }: Props) {
             <span id="capabilityConnections">{item.connections}</span>
           </div>
         </article>
+      </div>
+      <div className="stack-block reveal">
+        <span className="detail-index mono">STACK / 001</span>
+        <div className="stack-groups">
+          {STACK.map((group) => (
+            <div className="stack-group" key={group.label}>
+              <span className="mono">{group.label}</span>
+              <div className="tags">
+                {group.items.map((item) => (
+                  <span key={item}>{item}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

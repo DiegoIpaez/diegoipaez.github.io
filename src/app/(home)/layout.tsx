@@ -4,9 +4,9 @@ import Footer from "../../components/footer";
 import ScrollProgress from "../../components/scroll-progress";
 
 export const metadata: Metadata = {
-  title: "Diego Paez — Tech Lead & Full Stack Developer",
+  title: "Diego Paez — Full Stack Developer & Tech Lead",
   description:
-    "Diego Paez — Tech Lead y desarrollador full stack. Análisis, arquitectura y desarrollo de productos web, mobile y soluciones con IA.",
+    "Diego Paez — Full Stack Developer y Tech Lead. Casi 5 años construyendo productos web, mobile y de IA. Liderazgo técnico, arquitectura y desarrollo.",
 };
 
 export default function LayoutHome({

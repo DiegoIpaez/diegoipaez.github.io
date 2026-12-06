@@ -8,7 +8,7 @@ export default function Proyects() {
             Problemas reales.
             <br />
             <span style={{ color: "var(--accent)" }}>
-              Sistemas en producción.
+              Casos concretos.
             </span>
           </h2>
         </div>
@@ -30,8 +30,8 @@ export default function Proyects() {
             </div>
             <h3>Operaciones y gestión industrial</h3>
             <p>
-              Sistemas para seguimiento operativo, integración de fuentes de
-              datos y automatización de procesos en entornos industriales.
+              Sistema web para seguimiento operativo en planta. Integra fuentes
+              de datos y automatiza procesos con Node-RED.{" "}
             </p>
           </div>
           <div className="project-footer">
@@ -52,8 +52,8 @@ export default function Proyects() {
             </div>
             <h3>Gestión de servicios y facturación</h3>
             <p>
-              Aplicaciones de gestión con reglas de negocio relacionadas a
-              clientes, servicios, facturación y órdenes de trabajo.
+              Aplicación de gestión de clientes, servicios, órdenes de trabajo y
+              facturación.{" "}
             </p>
           </div>
           <div className="project-footer">
@@ -74,9 +74,8 @@ export default function Proyects() {
             </div>
             <h3>Asistente de conocimiento con IA</h3>
             <p>
-              API de consulta sobre conocimiento propio, con ingesta de
-              información, embeddings y recuperación contextual para respuestas
-              fundamentadas.
+              Proyecto interno: asistente conversacional con buscador RAG, OCR
+              para leer documentos y un modelo de audio para consultas por voz.
             </p>
           </div>
           <div className="project-footer">
@@ -84,6 +83,7 @@ export default function Proyects() {
             <span>FastAPI</span>
             <span>MongoDB</span>
             <span>RAG</span>
+            <span>OCR</span>
           </div>
         </article>
         <article className="project-card reveal delay-1">
@@ -95,11 +95,10 @@ export default function Proyects() {
             <div className="project-symbol">
               <span>04</span>
             </div>
-            <h3>Aplicaciones móviles multiplataforma</h3>
+            <h3>Más de 15 apps publicadas en tiendas</h3>
             <p>
-              Desarrollo y mantenimiento de aplicaciones híbridas, integración
-              de capacidades del dispositivo, notificaciones y entregas para
-              Android e iOS.
+              Aplicaciones para Google Play y App Store con notificaciones,
+              funciones nativas del dispositivo y Firebase.
             </p>
           </div>
           <div className="project-footer">
@@ -107,6 +106,7 @@ export default function Proyects() {
             <span>Angular</span>
             <span>Capacitor</span>
             <span>Firebase</span>
+            <span>Expo</span>
           </div>
         </article>
       </div>
