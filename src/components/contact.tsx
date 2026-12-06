@@ -11,7 +11,7 @@ export default function Contact() {
       ? { href: PROFILE.linkedin, label: "LinkedIn ↗" }
       : null,
     PROFILE.github ? { href: PROFILE.github, label: "GitHub ↗" } : null,
-  ].filter((x): x is { href: string; label: string } => x !== null);
+  ].filter((x) => x !== null);
 
   async function copyEmail() {
     if (!PROFILE.email) return;
