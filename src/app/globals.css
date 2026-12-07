@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+@theme inline {
+  --animate-aurora: aurora 60s linear infinite;
+
+  @keyframes aurora {
+    from {
+      background-position: 50% 50%, 50% 50%;
+    }
+    to {
+      background-position: 350% 50%, 350% 50%;
+    }
+  }
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
@@ -282,13 +295,6 @@ a {
   border: 1px solid var(--visual-ring-accent);
   border-radius: 50%;
   transform: rotateX(68deg) rotateZ(-32deg);
-}
-#neural-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
 }
 .visual-grid {
   position: absolute;
@@ -998,4 +1004,57 @@ a {
   .map-line {
     animation: none;
   }
+}
+
+.offline-banner {
+  position: fixed;
+  z-index: 200;
+  inset: 0 0 auto;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+  background: #a4372e;
+  color: #fff;
+  text-align: center;
+  font: 500 12px/1.5 var(--mono);
+  letter-spacing: 0.06em;
+}
+
+.error-page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 48px 24px;
+}
+
+.error-content {
+  width: min(100%, 560px);
+}
+
+.error-code {
+  margin: 0;
+  color: var(--accent);
+  font: 500 clamp(72px, 18vw, 128px)/0.9 var(--display);
+  letter-spacing: -0.09em;
+}
+
+.error-content h1 {
+  margin: 24px 0 0;
+  font: 600 clamp(28px, 6vw, 42px)/1.1 var(--display);
+  letter-spacing: -0.055em;
+}
+
+.error-content p {
+  margin: 16px 0 0;
+  color: var(--muted);
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.error-actions .button.primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
 }

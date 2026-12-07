@@ -49,11 +49,20 @@ export const metadata: Metadata = {
     firstName: PROFILE.firstName,
     lastName: PROFILE.lastName,
     username: "DiegoIpaez",
+    images: [
+      {
+        url: "/assets/images/seo/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: SEO.title,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: SEO.title,
     description: SEO.description,
+    images: ["/assets/images/seo/og-image.png"],
   },
   robots: {
     index: true,
@@ -68,16 +77,28 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
-      { url: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+      { url: "/assets/icons/favicon/favicon.ico", sizes: "any" },
+      {
+        url: "/assets/icons/favicon/favicon-32x32.png",
+        type: "image/png",
+        sizes: "32x32",
+      },
+      {
+        url: "/assets/icons/favicon/favicon-16x16.png",
+        type: "image/png",
+        sizes: "16x16",
+      },
     ],
     apple: [
-      { url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
+      {
+        url: "/assets/icons/apple/apple-touch-icon.png",
+        type: "image/png",
+        sizes: "180x180",
+      },
     ],
-    shortcut: ["/favicon.ico"],
+    shortcut: ["/assets/icons/favicon/favicon.ico"],
   },
-  manifest: "/site.webmanifest",
+  manifest: "/assets/pwa/site.webmanifest",
   appleWebApp: {
     capable: true,
     title: SEO.siteName,
