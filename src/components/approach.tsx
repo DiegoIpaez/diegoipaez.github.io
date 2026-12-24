@@ -5,8 +5,8 @@ export default function Approach() {
         <div className="reveal">
           <span className="section-kicker mono">04 / FORMA DE TRABAJO</span>
           <h2>
-            De la complejidad a{" "}
-            <span style={{ color: "var(--accent)" }}>la claridad.</span>
+            De la complejidad a{' '}
+            <span style={{ color: 'var(--accent)' }}>la claridad.</span>
           </h2>
         </div>
         <p className="reveal">
@@ -41,7 +41,7 @@ export default function Approach() {
         <h3>
           Visión global.
           <br />
-          <span style={{ color: "var(--accent)" }}>Criterio técnico.</span>
+          <span style={{ color: 'var(--accent)' }}>Criterio técnico.</span>
         </h3>
         <div>
           <p>

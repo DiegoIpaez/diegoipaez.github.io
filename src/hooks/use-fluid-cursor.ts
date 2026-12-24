@@ -1,18 +1,16 @@
-import { useEffect, type RefObject } from "react";
-import startFluidCursor from "./fluid-cursor-engine";
+import { useEffect, type RefObject } from 'react';
+import startFluidCursor from './fluid-cursor-engine';
 
 export default function useFluidCursor(
-  canvasRef: RefObject<HTMLCanvasElement | null>,
+  canvasRef: RefObject<HTMLCanvasElement | null>
 ) {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    );
-    const coarsePointer = window.matchMedia("(pointer: coarse)");
-    const finePointer = window.matchMedia("(pointer: fine)");
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const coarsePointer = window.matchMedia('(pointer: coarse)');
+    const finePointer = window.matchMedia('(pointer: fine)');
     const touchFirst =
       coarsePointer.matches ||
       (navigator.maxTouchPoints > 0 && !finePointer.matches);
@@ -24,9 +22,9 @@ export default function useFluidCursor(
       if (event.matches) stopFluidCursor?.();
     };
 
-    reducedMotion.addEventListener("change", handleMotionPreferenceChange);
+    reducedMotion.addEventListener('change', handleMotionPreferenceChange);
     return () => {
-      reducedMotion.removeEventListener("change", handleMotionPreferenceChange);
+      reducedMotion.removeEventListener('change', handleMotionPreferenceChange);
       stopFluidCursor?.();
     };
   }, [canvasRef]);

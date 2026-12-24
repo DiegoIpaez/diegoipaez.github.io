@@ -109,9 +109,9 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
   }
 
   function isWebGL2Context(
-    context: RenderingContext | null,
+    context: RenderingContext | null
   ): context is WebGL2RenderingContext {
-    return context !== null && "texStorage2D" in context;
+    return context !== null && 'texStorage2D' in context;
   }
 
   function getWebGLContext(canvas: HTMLCanvasElement): FluidContext | null {
@@ -123,12 +123,12 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
       preserveDrawingBuffer: false,
     };
 
-    const gl2Context = canvas.getContext("webgl2", params);
+    const gl2Context = canvas.getContext('webgl2', params);
     if (isWebGL2Context(gl2Context)) {
       const gl2 = gl2Context;
-      gl2.getExtension("EXT_color_buffer_float");
+      gl2.getExtension('EXT_color_buffer_float');
       const supportLinearFiltering = Boolean(
-        gl2.getExtension("OES_texture_float_linear"),
+        gl2.getExtension('OES_texture_float_linear')
       );
       gl2.clearColor(0.0, 0.0, 0.0, 1.0);
 
@@ -136,19 +136,19 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
         gl2,
         gl2.RGBA16F,
         gl2.RGBA,
-        gl2.HALF_FLOAT,
+        gl2.HALF_FLOAT
       );
       const formatRG = getSupportedFormat(
         gl2,
         gl2.RG16F,
         gl2.RG,
-        gl2.HALF_FLOAT,
+        gl2.HALF_FLOAT
       );
       const formatR = getSupportedFormat(
         gl2,
         gl2.R16F,
         gl2.RED,
-        gl2.HALF_FLOAT,
+        gl2.HALF_FLOAT
       );
       if (!formatRGBA || !formatRG || !formatR) return null;
 
@@ -165,15 +165,15 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
     }
 
     const gl1Context =
-      canvas.getContext("webgl", params) ??
-      canvas.getContext("experimental-webgl", params);
+      canvas.getContext('webgl', params) ??
+      canvas.getContext('experimental-webgl', params);
     if (!(gl1Context instanceof WebGLRenderingContext)) return null;
     const gl1 = gl1Context;
 
-    const halfFloat = gl1.getExtension("OES_texture_half_float");
+    const halfFloat = gl1.getExtension('OES_texture_half_float');
     if (!halfFloat) return null;
     const supportLinearFiltering = Boolean(
-      gl1.getExtension("OES_texture_half_float_linear"),
+      gl1.getExtension('OES_texture_half_float_linear')
     );
     gl1.clearColor(0.0, 0.0, 0.0, 1.0);
 
@@ -181,19 +181,19 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
       gl1,
       gl1.RGBA,
       gl1.RGBA,
-      halfFloat.HALF_FLOAT_OES,
+      halfFloat.HALF_FLOAT_OES
     );
     const formatRG = getSupportedFormat(
       gl1,
       gl1.RGBA,
       gl1.RGBA,
-      halfFloat.HALF_FLOAT_OES,
+      halfFloat.HALF_FLOAT_OES
     );
     const formatR = getSupportedFormat(
       gl1,
       gl1.RGBA,
       gl1.RGBA,
-      halfFloat.HALF_FLOAT_OES,
+      halfFloat.HALF_FLOAT_OES
     );
     if (!formatRGBA || !formatRG || !formatR) return null;
 
@@ -213,7 +213,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
     gl: WebGLContext,
     internalFormat: number,
     format: number,
-    type: number,
+    type: number
   ): TextureFormat | null {
     if (!supportRenderTextureFormat(gl, internalFormat, format, type)) {
       if (isWebGL2Context(gl)) {
@@ -237,7 +237,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
     gl: WebGLContext,
     internalFormat: number,
     format: number,
-    type: number,
+    type: number
   ): boolean {
     const texture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -254,7 +254,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
       0,
       format,
       type,
-      null,
+      null
     );
 
     const fbo = gl.createFramebuffer();
@@ -264,7 +264,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
       gl.COLOR_ATTACHMENT0,
       gl.TEXTURE_2D,
       texture,
-      0,
+      0
     );
 
     const status = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
@@ -295,7 +295,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
         const fragmentShader = compileShader(
           gl.FRAGMENT_SHADER,
           this.fragmentShaderSource,
-          keywords,
+          keywords
         );
         program = createProgram(this.vertexShader, fragmentShader);
         this.programs[hash] = program;
@@ -329,11 +329,11 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
 
   function createProgram(
     vertexShader: WebGLShader,
-    fragmentShader: WebGLShader,
+    fragmentShader: WebGLShader
   ): WebGLProgram {
     const program = gl.createProgram();
     if (!program) {
-      throw new Error("Unable to allocate the fluid cursor WebGL program.");
+      throw new Error('Unable to allocate the fluid cursor WebGL program.');
     }
     gl.attachShader(program, vertexShader);
     gl.attachShader(program, fragmentShader);
@@ -343,7 +343,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
       const error = gl.getProgramInfoLog(program);
       gl.deleteProgram(program);
       throw new Error(
-        `Unable to link the fluid cursor WebGL program: ${error}`,
+        `Unable to link the fluid cursor WebGL program: ${error}`
       );
     }
 
@@ -365,13 +365,13 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
   function compileShader(
     type: number,
     source: string,
-    keywords: string[] | null = [],
+    keywords: string[] | null = []
   ): WebGLShader {
     source = addKeywords(source, keywords);
 
     const shader = gl.createShader(type);
     if (!shader) {
-      throw new Error("Unable to allocate the fluid cursor WebGL shader.");
+      throw new Error('Unable to allocate the fluid cursor WebGL shader.');
     }
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
@@ -380,7 +380,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
       const error = gl.getShaderInfoLog(shader);
       gl.deleteShader(shader);
       throw new Error(
-        `Unable to compile the fluid cursor WebGL shader: ${error}`,
+        `Unable to compile the fluid cursor WebGL shader: ${error}`
       );
     }
 
@@ -389,9 +389,9 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
 
   function addKeywords(source: string, keywords?: string[] | null): string {
     if (keywords == null) return source;
-    let keywordsString = "";
+    let keywordsString = '';
     keywords.forEach((keyword: string) => {
-      keywordsString += "#define " + keyword + "\n";
+      keywordsString += '#define ' + keyword + '\n';
     });
 
     return keywordsString + source;
@@ -418,7 +418,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
            vB = vUv - vec2(0.0, texelSize.y);
            gl_Position = vec4(aPosition, 0.0, 1.0);
        }
-   `,
+   `
   );
 
   const copyShader = compileShader(
@@ -433,7 +433,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
        void main () {
            gl_FragColor = texture2D(uTexture, vUv);
        }
-   `,
+   `
   );
 
   const clearShader = compileShader(
@@ -449,7 +449,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
        void main () {
            gl_FragColor = value * texture2D(uTexture, vUv);
        }
-   `,
+   `
   );
 
   const displayShaderSource = `
@@ -515,7 +515,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
            vec3 base = texture2D(uTarget, vUv).xyz;
            gl_FragColor = vec4(base + splat, 1.0);
        }
-   `,
+   `
   );
 
   const advectionShader = compileShader(
@@ -557,7 +557,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
            float decay = 1.0 + dissipation * dt;
            gl_FragColor = result / decay;
        }`,
-    ext.supportLinearFiltering ? null : ["MANUAL_FILTERING"],
+    ext.supportLinearFiltering ? null : ['MANUAL_FILTERING']
   );
 
   const divergenceShader = compileShader(
@@ -588,7 +588,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
            float div = 0.5 * (R - L + T - B);
            gl_FragColor = vec4(div, 0.0, 0.0, 1.0);
        }
-   `,
+   `
   );
 
   const curlShader = compileShader(
@@ -612,7 +612,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
            float vorticity = R - L - T + B;
            gl_FragColor = vec4(0.5 * vorticity, 0.0, 0.0, 1.0);
        }
-   `,
+   `
   );
 
   const vorticityShader = compileShader(
@@ -648,7 +648,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
            velocity = min(max(velocity, -1000.0), 1000.0);
            gl_FragColor = vec4(velocity, 0.0, 1.0);
        }
-   `,
+   `
   );
 
   const pressureShader = compileShader(
@@ -675,7 +675,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
            float pressure = (L + R + B + T - divergence) * 0.25;
            gl_FragColor = vec4(pressure, 0.0, 0.0, 1.0);
        }
-   `,
+   `
   );
 
   const gradientSubtractShader = compileShader(
@@ -701,7 +701,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
            velocity.xy -= vec2(R - L, T - B);
            gl_FragColor = vec4(velocity, 0.0, 1.0);
        }
-   `,
+   `
   );
 
   const blit: (target: Framebuffer | null, clear?: boolean) => void = (() => {
@@ -709,13 +709,13 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
     gl.bufferData(
       gl.ARRAY_BUFFER,
       new Float32Array([-1, -1, -1, 1, 1, 1, 1, -1]),
-      gl.STATIC_DRAW,
+      gl.STATIC_DRAW
     );
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(
       gl.ELEMENT_ARRAY_BUFFER,
       new Uint16Array([0, 1, 2, 0, 2, 3]),
-      gl.STATIC_DRAW,
+      gl.STATIC_DRAW
     );
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.enableVertexAttribArray(0);
@@ -752,7 +752,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
   const pressureProgram = new Program(baseVertexShader, pressureShader);
   const gradienSubtractProgram = new Program(
     baseVertexShader,
-    gradientSubtractShader,
+    gradientSubtractShader
   );
 
   const displayMaterial = new Material(baseVertexShader, displayShaderSource);
@@ -776,7 +776,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
         rgba.internalFormat,
         rgba.format,
         texType,
-        filtering,
+        filtering
       );
     else
       dye = resizeDoubleFBO(
@@ -786,7 +786,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
         rgba.internalFormat,
         rgba.format,
         texType,
-        filtering,
+        filtering
       );
 
     if (velocity == null)
@@ -796,7 +796,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
         rg.internalFormat,
         rg.format,
         texType,
-        filtering,
+        filtering
       );
     else
       velocity = resizeDoubleFBO(
@@ -806,7 +806,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
         rg.internalFormat,
         rg.format,
         texType,
-        filtering,
+        filtering
       );
 
     divergence = createFBO(
@@ -815,7 +815,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
       r.internalFormat,
       r.format,
       texType,
-      gl.NEAREST,
+      gl.NEAREST
     );
     curl = createFBO(
       simRes.width,
@@ -823,7 +823,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
       r.internalFormat,
       r.format,
       texType,
-      gl.NEAREST,
+      gl.NEAREST
     );
     pressure = createDoubleFBO(
       simRes.width,
@@ -831,7 +831,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
       r.internalFormat,
       r.format,
       texType,
-      gl.NEAREST,
+      gl.NEAREST
     );
   }
 
@@ -841,7 +841,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
     internalFormat: number,
     format: number,
     type: number,
-    param: number,
+    param: number
   ): Framebuffer {
     gl.activeTexture(gl.TEXTURE0);
     const texture = gl.createTexture();
@@ -859,7 +859,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
       0,
       format,
       type,
-      null,
+      null
     );
 
     const fbo = gl.createFramebuffer();
@@ -869,7 +869,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
       gl.COLOR_ATTACHMENT0,
       gl.TEXTURE_2D,
       texture,
-      0,
+      0
     );
     gl.viewport(0, 0, w, h);
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -898,7 +898,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
     internalFormat: number,
     format: number,
     type: number,
-    param: number,
+    param: number
   ): DoubleFramebuffer {
     let fbo1 = createFBO(w, h, internalFormat, format, type, param);
     let fbo2 = createFBO(w, h, internalFormat, format, type, param);
@@ -935,7 +935,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
     internalFormat: number,
     format: number,
     type: number,
-    param: number,
+    param: number
   ): Framebuffer {
     const newFBO = createFBO(w, h, internalFormat, format, type, param);
     copyProgram.bind();
@@ -951,7 +951,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
     internalFormat: number,
     format: number,
     type: number,
-    param: number,
+    param: number
   ): DoubleFramebuffer {
     if (target.width == w && target.height == h) return target;
     target.read = resizeFBO(
@@ -961,7 +961,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
       internalFormat,
       format,
       type,
-      param,
+      param
     );
     target.write = createFBO(w, h, internalFormat, format, type, param);
     target.width = w;
@@ -973,7 +973,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
 
   function updateKeywords() {
     const displayKeywords = [];
-    if (config.SHADING) displayKeywords.push("SHADING");
+    if (config.SHADING) displayKeywords.push('SHADING');
     displayMaterial.setKeywords(displayKeywords);
   }
 
@@ -1056,11 +1056,11 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
     gl.uniform2f(
       curlProgram.uniforms.texelSize,
       currentVelocity.texelSizeX,
-      currentVelocity.texelSizeY,
+      currentVelocity.texelSizeY
     );
     gl.uniform1i(
       curlProgram.uniforms.uVelocity,
-      currentVelocity.read.attach(0),
+      currentVelocity.read.attach(0)
     );
     blit(currentCurl);
 
@@ -1068,11 +1068,11 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
     gl.uniform2f(
       vorticityProgram.uniforms.texelSize,
       currentVelocity.texelSizeX,
-      currentVelocity.texelSizeY,
+      currentVelocity.texelSizeY
     );
     gl.uniform1i(
       vorticityProgram.uniforms.uVelocity,
-      currentVelocity.read.attach(0),
+      currentVelocity.read.attach(0)
     );
     gl.uniform1i(vorticityProgram.uniforms.uCurl, currentCurl.attach(1));
     gl.uniform1f(vorticityProgram.uniforms.curl, config.CURL);
@@ -1084,18 +1084,18 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
     gl.uniform2f(
       divergenceProgram.uniforms.texelSize,
       currentVelocity.texelSizeX,
-      currentVelocity.texelSizeY,
+      currentVelocity.texelSizeY
     );
     gl.uniform1i(
       divergenceProgram.uniforms.uVelocity,
-      currentVelocity.read.attach(0),
+      currentVelocity.read.attach(0)
     );
     blit(currentDivergence);
 
     clearProgram.bind();
     gl.uniform1i(
       clearProgram.uniforms.uTexture,
-      currentPressure.read.attach(0),
+      currentPressure.read.attach(0)
     );
     gl.uniform1f(clearProgram.uniforms.value, config.PRESSURE);
     blit(currentPressure.write);
@@ -1105,16 +1105,16 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
     gl.uniform2f(
       pressureProgram.uniforms.texelSize,
       currentVelocity.texelSizeX,
-      currentVelocity.texelSizeY,
+      currentVelocity.texelSizeY
     );
     gl.uniform1i(
       pressureProgram.uniforms.uDivergence,
-      currentDivergence.attach(0),
+      currentDivergence.attach(0)
     );
     for (let i = 0; i < config.PRESSURE_ITERATIONS; i++) {
       gl.uniform1i(
         pressureProgram.uniforms.uPressure,
-        currentPressure.read.attach(1),
+        currentPressure.read.attach(1)
       );
       blit(currentPressure.write);
       currentPressure.swap();
@@ -1124,15 +1124,15 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
     gl.uniform2f(
       gradienSubtractProgram.uniforms.texelSize,
       currentVelocity.texelSizeX,
-      currentVelocity.texelSizeY,
+      currentVelocity.texelSizeY
     );
     gl.uniform1i(
       gradienSubtractProgram.uniforms.uPressure,
-      currentPressure.read.attach(0),
+      currentPressure.read.attach(0)
     );
     gl.uniform1i(
       gradienSubtractProgram.uniforms.uVelocity,
-      currentVelocity.read.attach(1),
+      currentVelocity.read.attach(1)
     );
     blit(currentVelocity.write);
     currentVelocity.swap();
@@ -1141,13 +1141,13 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
     gl.uniform2f(
       advectionProgram.uniforms.texelSize,
       currentVelocity.texelSizeX,
-      currentVelocity.texelSizeY,
+      currentVelocity.texelSizeY
     );
     if (!ext.supportLinearFiltering)
       gl.uniform2f(
         advectionProgram.uniforms.dyeTexelSize,
         currentVelocity.texelSizeX,
-        currentVelocity.texelSizeY,
+        currentVelocity.texelSizeY
       );
     const velocityId = currentVelocity.read.attach(0);
     gl.uniform1i(advectionProgram.uniforms.uVelocity, velocityId);
@@ -1155,7 +1155,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
     gl.uniform1f(advectionProgram.uniforms.dt, dt);
     gl.uniform1f(
       advectionProgram.uniforms.dissipation,
-      config.VELOCITY_DISSIPATION,
+      config.VELOCITY_DISSIPATION
     );
     blit(currentVelocity.write);
     currentVelocity.swap();
@@ -1164,16 +1164,16 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
       gl.uniform2f(
         advectionProgram.uniforms.dyeTexelSize,
         currentDye.texelSizeX,
-        currentDye.texelSizeY,
+        currentDye.texelSizeY
       );
     gl.uniform1i(
       advectionProgram.uniforms.uVelocity,
-      currentVelocity.read.attach(0),
+      currentVelocity.read.attach(0)
     );
     gl.uniform1i(advectionProgram.uniforms.uSource, currentDye.read.attach(1));
     gl.uniform1f(
       advectionProgram.uniforms.dissipation,
-      config.DENSITY_DISSIPATION,
+      config.DENSITY_DISSIPATION
     );
     blit(currentDye.write);
     currentDye.swap();
@@ -1196,7 +1196,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
       gl.uniform2f(
         displayMaterial.uniforms.texelSize,
         1.0 / width,
-        1.0 / height,
+        1.0 / height
       );
     gl.uniform1i(displayMaterial.uniforms.uTexture, currentDye.read.attach(0));
     blit(target);
@@ -1223,7 +1223,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
     y: number,
     dx: number,
     dy: number,
-    color: RGBColor,
+    color: RGBColor
   ): void {
     const currentVelocity = velocity;
     const currentDye = dye;
@@ -1232,13 +1232,13 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
     gl.uniform1i(splatProgram.uniforms.uTarget, currentVelocity.read.attach(0));
     gl.uniform1f(
       splatProgram.uniforms.aspectRatio,
-      canvas.width / canvas.height,
+      canvas.width / canvas.height
     );
     gl.uniform2f(splatProgram.uniforms.point, x, y);
     gl.uniform3f(splatProgram.uniforms.color, dx, dy, 0.0);
     gl.uniform1f(
       splatProgram.uniforms.radius,
-      correctRadius(config.SPLAT_RADIUS / 100.0),
+      correctRadius(config.SPLAT_RADIUS / 100.0)
     );
     blit(currentVelocity.write);
     currentVelocity.swap();
@@ -1271,7 +1271,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
 
     update();
     updatePointerMoveData(pointer, posX, posY, color);
-    document.body.removeEventListener("mousemove", onFirstMouseMove);
+    document.body.removeEventListener('mousemove', onFirstMouseMove);
   };
 
   const onMouseMove = (e: MouseEvent) => {
@@ -1295,7 +1295,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
       updatePointerDownData(pointer, touches[i].identifier, posX, posY);
     }
 
-    document.body.removeEventListener("touchstart", onFirstTouchStart);
+    document.body.removeEventListener('touchstart', onFirstTouchStart);
   };
 
   const onTouchStart = (e: TouchEvent) => {
@@ -1327,31 +1327,31 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
     }
   };
 
-  window.addEventListener("mousedown", onMouseDown);
-  document.body.addEventListener("mousemove", onFirstMouseMove);
-  window.addEventListener("mousemove", onMouseMove);
-  document.body.addEventListener("touchstart", onFirstTouchStart);
-  window.addEventListener("touchstart", onTouchStart);
-  window.addEventListener("touchmove", onTouchMove, false);
-  window.addEventListener("touchend", onTouchEnd);
+  window.addEventListener('mousedown', onMouseDown);
+  document.body.addEventListener('mousemove', onFirstMouseMove);
+  window.addEventListener('mousemove', onMouseMove);
+  document.body.addEventListener('touchstart', onFirstTouchStart);
+  window.addEventListener('touchstart', onTouchStart);
+  window.addEventListener('touchmove', onTouchMove, false);
+  window.addEventListener('touchend', onTouchEnd);
 
   return () => {
     disposed = true;
     if (animationFrameId) cancelAnimationFrame(animationFrameId);
-    window.removeEventListener("mousedown", onMouseDown);
-    document.body.removeEventListener("mousemove", onFirstMouseMove);
-    window.removeEventListener("mousemove", onMouseMove);
-    document.body.removeEventListener("touchstart", onFirstTouchStart);
-    window.removeEventListener("touchstart", onTouchStart);
-    window.removeEventListener("touchmove", onTouchMove);
-    window.removeEventListener("touchend", onTouchEnd);
+    window.removeEventListener('mousedown', onMouseDown);
+    document.body.removeEventListener('mousemove', onFirstMouseMove);
+    window.removeEventListener('mousemove', onMouseMove);
+    document.body.removeEventListener('touchstart', onFirstTouchStart);
+    window.removeEventListener('touchstart', onTouchStart);
+    window.removeEventListener('touchmove', onTouchMove);
+    window.removeEventListener('touchend', onTouchEnd);
   };
 
   function updatePointerDownData(
     pointer: PointerData,
     id: number,
     posX: number,
-    posY: number,
+    posY: number
   ): void {
     pointer.id = id;
     pointer.down = true;
@@ -1369,7 +1369,7 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
     pointer: PointerData,
     posX: number,
     posY: number,
-    color: RGBColor,
+    color: RGBColor
   ): void {
     pointer.prevTexcoordX = pointer.texcoordX;
     pointer.prevTexcoordY = pointer.texcoordY;

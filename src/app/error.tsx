@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { useEffect } from "react";
+import { useEffect } from 'react';
 
 export default function ErrorPage({
   error,
@@ -10,7 +10,7 @@ export default function ErrorPage({
   retry: () => void;
 }) {
   useEffect(() => {
-    console.error("Error inesperado en la aplicación.", error);
+    console.error('Error inesperado en la aplicación.', error);
   }, [error]);
 
   return (
@@ -18,7 +18,9 @@ export default function ErrorPage({
       <div className="error-content">
         <p className="mono muted">Error inesperado</p>
         <h1>Algo salió mal</h1>
-        <p>Ocurrió un problema al cargar esta página. Puedes intentar de nuevo.</p>
+        <p>
+          Ocurrió un problema al cargar esta página. Puedes intentar de nuevo.
+        </p>
         <div className="error-actions">
           <button
             className="button primary"

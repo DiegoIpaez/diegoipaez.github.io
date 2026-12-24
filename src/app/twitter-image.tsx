@@ -1,9 +1,9 @@
-import { OG_ALT, OG_SIZE, renderOgImage } from "@/components/og-image";
+import { OG_ALT, OG_SIZE, renderOgImage } from '@/components/og-image';
 
-export const dynamic = "force-static";
+export const dynamic = 'force-static';
 export const alt = OG_ALT;
 export const size = OG_SIZE;
-export const contentType = "image/png";
+export const contentType = 'image/png';
 
 export default function Image() {
   return renderOgImage();

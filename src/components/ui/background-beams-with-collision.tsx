@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { cn } from "@/lib/utils";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import React, { useEffect, useRef, useState } from "react";
+import { cn } from '@/lib/utils';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import React, { useEffect, useRef, useState } from 'react';
 
 type BeamOptions = {
   initialX?: number;
@@ -27,18 +27,43 @@ export function BackgroundBeamsWithCollision({ children, className }: Props) {
 
   const beams: BeamOptions[] = [
     { initialX: 10, translateX: 10, duration: 7, repeatDelay: 3, delay: 2 },
-    { initialX: 100, translateX: 100, duration: 7, repeatDelay: 7, className: "h-6" },
+    {
+      initialX: 100,
+      translateX: 100,
+      duration: 7,
+      repeatDelay: 7,
+      className: 'h-6',
+    },
     { initialX: 400, translateX: 400, duration: 5, repeatDelay: 14, delay: 4 },
     { initialX: 600, translateX: 600, duration: 3, repeatDelay: 3, delay: 4 },
-    { initialX: 800, translateX: 800, duration: 11, repeatDelay: 2, className: "h-20" },
-    { initialX: 1000, translateX: 1000, duration: 4, repeatDelay: 2, className: "h-12" },
-    { initialX: 1200, translateX: 1200, duration: 6, repeatDelay: 4, delay: 2, className: "h-6" },
+    {
+      initialX: 800,
+      translateX: 800,
+      duration: 11,
+      repeatDelay: 2,
+      className: 'h-20',
+    },
+    {
+      initialX: 1000,
+      translateX: 1000,
+      duration: 4,
+      repeatDelay: 2,
+      className: 'h-12',
+    },
+    {
+      initialX: 1200,
+      translateX: 1200,
+      duration: 6,
+      repeatDelay: 4,
+      delay: 2,
+      className: 'h-6',
+    },
   ];
 
   return (
     <div
       ref={parentRef}
-      className={cn("relative w-full overflow-hidden", className)}
+      className={cn('relative w-full overflow-hidden', className)}
     >
       {beams.map((beam) => (
         <CollisionMechanism
@@ -54,7 +79,7 @@ export function BackgroundBeamsWithCollision({ children, className }: Props) {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-neutral-400/35 dark:bg-neutral-600/45"
         style={{
           boxShadow:
-            "0 0 24px rgba(34, 42, 53, 0.06), 0 1px 1px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(34, 42, 53, 0.04), 0 0 4px rgba(34, 42, 53, 0.08), 0 16px 68px rgba(47, 48, 55, 0.05), 0 1px 0 rgba(255, 255, 255, 0.1) inset",
+            '0 0 24px rgba(34, 42, 53, 0.06), 0 1px 1px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(34, 42, 53, 0.04), 0 0 4px rgba(34, 42, 53, 0.08), 0 16px 68px rgba(47, 48, 55, 0.05), 0 1px 0 rgba(255, 255, 255, 0.1) inset',
         }}
       />
     </div>
@@ -105,12 +130,7 @@ function CollisionMechanism({
 
     const animationInterval = window.setInterval(checkCollision, 50);
     return () => window.clearInterval(animationInterval);
-  }, [
-    containerRef,
-    cycleCollisionDetected,
-    parentRef,
-    reduceMotion,
-  ]);
+  }, [containerRef, cycleCollisionDetected, parentRef, reduceMotion]);
 
   useEffect(() => {
     if (!collision.detected) return;
@@ -126,8 +146,8 @@ function CollisionMechanism({
 
   const initialX = beamOptions.initialX ?? 0;
   const translateX = beamOptions.translateX ?? 0;
-  const initialY = beamOptions.initialY ?? "-200px";
-  const translateY = beamOptions.translateY ?? "1800px";
+  const initialY = beamOptions.initialY ?? '-200px';
+  const translateY = beamOptions.translateY ?? '1800px';
 
   return (
     <>
@@ -150,14 +170,14 @@ function CollisionMechanism({
         transition={{
           duration: beamOptions.duration ?? 8,
           repeat: Infinity,
-          repeatType: "loop",
-          ease: "linear",
+          repeatType: 'loop',
+          ease: 'linear',
           delay: beamOptions.delay ?? 0,
           repeatDelay: beamOptions.repeatDelay ?? 0,
         }}
         className={cn(
-          "pointer-events-none absolute left-0 top-20 m-auto h-14 w-px rounded-full bg-gradient-to-t from-indigo-500 via-purple-500 to-transparent motion-reduce:hidden",
-          beamOptions.className,
+          'pointer-events-none absolute left-0 top-20 m-auto h-14 w-px rounded-full bg-gradient-to-t from-indigo-500 via-purple-500 to-transparent motion-reduce:hidden',
+          beamOptions.className
         )}
       />
       <AnimatePresence>
@@ -168,7 +188,7 @@ function CollisionMechanism({
             style={{
               left: `${collision.coordinates.x}px`,
               top: `${collision.coordinates.y}px`,
-              transform: "translate(-50%, -50%)",
+              transform: 'translate(-50%, -50%)',
             }}
           />
         ) : null}
@@ -186,12 +206,12 @@ function Explosion({ ...props }: React.HTMLProps<HTMLDivElement>) {
   }));
 
   return (
-    <div {...props} className={cn("absolute z-50 h-2 w-2", props.className)}>
+    <div {...props} className={cn('absolute z-50 h-2 w-2', props.className)}>
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        transition={{ duration: 1.5, ease: "easeOut" }}
+        transition={{ duration: 1.5, ease: 'easeOut' }}
         className="absolute -inset-x-10 top-0 m-auto h-2 w-10 rounded-full bg-gradient-to-r from-transparent via-indigo-500 to-transparent blur-sm"
       />
       {spans.map((span) => (
@@ -203,7 +223,7 @@ function Explosion({ ...props }: React.HTMLProps<HTMLDivElement>) {
             y: span.directionY,
             opacity: 0,
           }}
-          transition={{ duration: span.duration, ease: "easeOut" }}
+          transition={{ duration: span.duration, ease: 'easeOut' }}
           className="absolute h-1 w-1 rounded-full bg-gradient-to-b from-indigo-500 to-purple-500"
         />
       ))}

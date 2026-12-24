@@ -1,16 +1,14 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { PROFILE } from "../utils/constants/profile.constant";
+import { useState } from 'react';
+import { PROFILE } from '../utils/constants/profile.constant';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
 
   const socialLinks = [
-    PROFILE.linkedin
-      ? { href: PROFILE.linkedin, label: "LinkedIn ↗" }
-      : null,
-    PROFILE.github ? { href: PROFILE.github, label: "GitHub ↗" } : null,
+    PROFILE.linkedin ? { href: PROFILE.linkedin, label: 'LinkedIn ↗' } : null,
+    PROFILE.github ? { href: PROFILE.github, label: 'GitHub ↗' } : null,
   ].filter((x) => x !== null);
 
   async function copyEmail() {
@@ -21,7 +19,7 @@ export default function Contact() {
     } catch {
       // Fallback: show the email as the button label (matches previous behavior)
       setCopied(false);
-      window.prompt("Copiá el email:", PROFILE.email);
+      window.prompt('Copiá el email:', PROFILE.email);
     }
   }
 
@@ -50,8 +48,13 @@ export default function Contact() {
                 >
                   Hablemos <span className="arrow">↗</span>
                 </a>
-                <button className="button" id="copyEmail" type="button" onClick={copyEmail}>
-                  {copied ? "Copiado" : "Copiar email"}
+                <button
+                  className="button"
+                  id="copyEmail"
+                  type="button"
+                  onClick={copyEmail}
+                >
+                  {copied ? 'Copiado' : 'Copiar email'}
                 </button>
               </>
             ) : null}

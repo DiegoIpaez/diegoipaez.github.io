@@ -1,14 +1,14 @@
-import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/utils/constants/profile.constant";
+import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/utils/constants/profile.constant';
 
-export const dynamic = "force-static";
+export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: SITE_URL,
       lastModified: new Date(),
-      changeFrequency: "monthly",
+      changeFrequency: 'monthly',
       priority: 1,
     },
   ];

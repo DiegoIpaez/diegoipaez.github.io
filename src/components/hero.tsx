@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import { PROFILE } from "../utils/constants/profile.constant";
+import { PROFILE } from '../utils/constants/profile.constant';
 import {
   CAPABILITIES,
   type CapabilityKey,
-} from "../utils/constants/capabilities.constant";
-import { BackgroundBeamsWithCollision } from "./ui/background-beams-with-collision";
+} from '../utils/constants/capabilities.constant';
+import { BackgroundBeamsWithCollision } from './ui/background-beams-with-collision';
 
 type Props = {
   onSelectCapability: (key: CapabilityKey) => void;
@@ -13,32 +13,32 @@ type Props = {
 
 export default function Hero({ onSelectCapability }: Props) {
   const links = [
-    PROFILE.github ? { href: PROFILE.github, label: "GitHub ↗" } : null,
-    PROFILE.linkedin ? { href: PROFILE.linkedin, label: "LinkedIn ↗" } : null,
+    PROFILE.github ? { href: PROFILE.github, label: 'GitHub ↗' } : null,
+    PROFILE.linkedin ? { href: PROFILE.linkedin, label: 'LinkedIn ↗' } : null,
   ].filter((x) => x !== null);
 
   function activateNode(key: string) {
-    const isLeadership = key === "leadership";
+    const isLeadership = key === 'leadership';
     if (!isLeadership && !(key in CAPABILITIES)) return;
     if (!isLeadership) onSelectCapability(key as CapabilityKey);
     const target = document.getElementById(
-      isLeadership ? "enfoque" : "capacidades",
+      isLeadership ? 'enfoque' : 'capacidades'
     );
     const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
+      '(prefers-reduced-motion: reduce)'
     ).matches;
-    target?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+    target?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
   }
 
   function nodeProps(key: string, label: string) {
     return {
-      className: "map-node",
-      role: "button" as const,
+      className: 'map-node',
+      role: 'button' as const,
       tabIndex: 0,
-      "aria-label": label,
+      'aria-label': label,
       onClick: () => activateNode(key),
       onKeyDown: (e: React.KeyboardEvent<SVGGElement>) => {
-        if (e.key === "Enter" || e.key === " ") {
+        if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           activateNode(key);
         }
@@ -118,7 +118,10 @@ export default function Hero({ onSelectCapability }: Props) {
                 opacity=".35"
               />
               <g
-                {...nodeProps("architecture", "Explorar análisis y arquitectura")}
+                {...nodeProps(
+                  'architecture',
+                  'Explorar análisis y arquitectura'
+                )}
               >
                 <circle cx="250" cy="75" r="22" />
                 <circle className="core" cx="250" cy="75" r="4" />
@@ -126,35 +129,35 @@ export default function Hero({ onSelectCapability }: Props) {
                   ARCHITECTURE
                 </text>
               </g>
-              <g {...nodeProps("backend", "Explorar backend y frontend")}>
+              <g {...nodeProps('backend', 'Explorar backend y frontend')}>
                 <circle cx="410" cy="145" r="20" />
                 <circle className="core" cx="410" cy="145" r="4" />
                 <text x="441" y="149">
                   BACKEND
                 </text>
               </g>
-              <g {...nodeProps("backend", "Explorar backend y frontend")}>
+              <g {...nodeProps('backend', 'Explorar backend y frontend')}>
                 <circle cx="415" cy="330" r="20" />
                 <circle className="core" cx="415" cy="330" r="4" />
                 <text x="446" y="334">
                   FRONTEND
                 </text>
               </g>
-              <g {...nodeProps("mobile", "Explorar desarrollo mobile")}>
+              <g {...nodeProps('mobile', 'Explorar desarrollo mobile')}>
                 <circle cx="250" cy="390" r="20" />
                 <circle className="core" cx="250" cy="390" r="4" />
                 <text x="250" y="430" textAnchor="middle">
                   MOBILE
                 </text>
               </g>
-              <g {...nodeProps("data", "Explorar datos e IA")}>
+              <g {...nodeProps('data', 'Explorar datos e IA')}>
                 <circle cx="83" cy="330" r="20" />
                 <circle className="core" cx="83" cy="330" r="4" />
                 <text x="52" y="334" textAnchor="end">
                   DATA
                 </text>
               </g>
-              <g {...nodeProps("data", "Explorar datos e IA")}>
+              <g {...nodeProps('data', 'Explorar datos e IA')}>
                 <circle cx="88" cy="145" r="20" />
                 <circle className="core" cx="88" cy="145" r="4" />
                 <text x="58" y="149" textAnchor="end">
@@ -163,8 +166,8 @@ export default function Hero({ onSelectCapability }: Props) {
               </g>
               <g
                 {...nodeProps(
-                  "leadership",
-                  "Explorar forma de trabajo y liderazgo técnico",
+                  'leadership',
+                  'Explorar forma de trabajo y liderazgo técnico'
                 )}
               >
                 <circle cx="150" cy="52" r="13" />
@@ -173,7 +176,7 @@ export default function Hero({ onSelectCapability }: Props) {
                   LEADERSHIP
                 </text>
               </g>
-              <g {...nodeProps("data", "Explorar datos, IA e integraciones")}>
+              <g {...nodeProps('data', 'Explorar datos, IA e integraciones')}>
                 <circle cx="355" cy="410" r="13" />
                 <circle className="core" cx="355" cy="410" r="3" />
                 <text x="399" y="427" textAnchor="middle">
