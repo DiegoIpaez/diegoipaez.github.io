@@ -27,7 +27,7 @@
   --surface-soft: rgba(255, 255, 255, 0.34);
   --ink: #171b1d;
   --muted: #687174;
-  --quiet: #92999a;
+  --quiet: #646c6e;
   --line: #d9ddda;
   --line-strong: #b9c2be;
   --accent: #2859e8;
@@ -60,13 +60,13 @@
   --surface-soft: rgba(255, 255, 255, 0.04);
   --ink: #eceae7;
   --muted: #a6aeaf;
-  --quiet: #7f888a;
+  --quiet: #8a9395;
   --line: #2a3133;
   --line-strong: #3a4446;
   --accent: #6f93ff;
   --accent-rgb: 111, 147, 255;
   --accent-soft: rgba(111, 147, 255, 0.14);
-  --accent-contrast: #f4f3ef;
+  --accent-contrast: #14181a;
   --status-ok: #5ecb96;
   --mint: #2f6f5e;
   --grid-line: rgba(236, 234, 231, 0.08);
@@ -367,7 +367,7 @@ a {
   fill: var(--bg);
   font: 500 12px var(--mono);
   letter-spacing: 0.08em;
-  textanchor: middle;
+  text-anchor: middle;
 }
 .visual-note {
   position: absolute;
@@ -1007,6 +1007,13 @@ a {
   }
   .map-line {
     animation: none;
+  }
+}
+
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
 
