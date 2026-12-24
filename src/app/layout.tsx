@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Mono, DM_Sans, Space_Grotesk } from "next/font/google";
-import ThemeProvider from "../components/theme-provider";
+import ThemeProvider from "../components/providers/theme-provider";
+import { AnalyticsProvider } from "@/components/providers/analytics-provider";
 import { PROFILE, SITE_URL } from "../utils/constants/profile.constant";
 import { SEO } from "../utils/constants/seo.constant";
 import "./globals.css";
@@ -144,6 +145,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       `}
     >
       <body>
+        <AnalyticsProvider />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
