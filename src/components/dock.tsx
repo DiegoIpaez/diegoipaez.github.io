@@ -3,6 +3,8 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useTheme } from 'next-themes';
 import { FloatingDock } from '@/components/ui/floating-dock';
+import { track } from '@/lib/analytics';
+import TRACK_EVENTS from '@/utils/constants/track.constant';
 
 const emptySubscribe = () => () => {};
 
@@ -59,14 +61,24 @@ export default function Dock() {
           href,
           icon: <Icon aria-hidden="true" />,
           active: activeId === id,
-          onClick: () => setActiveId(id),
+          onClick: () => {
+            setActiveId(id);
+            track(TRACK_EVENTS.NAVIGATION_CLICK, {
+              section_id: id,
+              cta_location: 'dock',
+            });
+          },
         };
       })}
       actionItems={[
         {
           title: themeLabel,
           icon: <ThemeIcon aria-hidden="true" />,
-          onClick: () => setTheme(isDark ? 'light' : 'dark'),
+          onClick: () => {
+            const theme = isDark ? 'light' : 'dark';
+            setTheme(theme);
+            track(TRACK_EVENTS.THEME_CHANGE, { theme });
+          },
         },
       ]}
     />

@@ -8,6 +8,7 @@ import Proyects from './_components/proyects';
 import Approach from './_components/approach';
 import Contact from './_components/contact';
 import RevealObserver from '@/components/observers/reveal-observer';
+import EngagementObserver from '@/components/observers/engagement-observer';
 import type { CapabilityKey } from '@/utils/constants/capabilities.constant';
 
 export default function Portfolio() {
@@ -17,6 +18,7 @@ export default function Portfolio() {
   return (
     <>
       <RevealObserver />
+      <EngagementObserver />
       <main>
         <div className="shell">
           <Hero onSelectCapability={setSelectedCapability} />

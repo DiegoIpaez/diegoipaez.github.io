@@ -1,5 +1,7 @@
 'use client';
 
+import { track, type SocialPlatform } from '@/lib/analytics';
+import TRACK_EVENTS from '@/utils/constants/track.constant';
 import { PROFILE } from '@/utils/constants/profile.constant';
 import {
   CAPABILITIES,
@@ -12,15 +14,35 @@ type Props = {
 };
 
 export default function Hero({ onSelectCapability }: Props) {
-  const links = [
-    PROFILE.github ? { href: PROFILE.github, label: 'GitHub ↗' } : null,
-    PROFILE.linkedin ? { href: PROFILE.linkedin, label: 'LinkedIn ↗' } : null,
+  const links: { href: string; label: string; platform: SocialPlatform }[] = [
+    PROFILE.github
+      ? { href: PROFILE.github, label: 'GitHub ↗', platform: 'github' as const }
+      : null,
+    PROFILE.linkedin
+      ? {
+          href: PROFILE.linkedin,
+          label: 'LinkedIn ↗',
+          platform: 'linkedin' as const,
+        }
+      : null,
   ].filter((link) => link !== null);
 
   function activateNode(key: string) {
     const isLeadership = key === 'leadership';
     if (!isLeadership && !(key in CAPABILITIES)) return;
-    if (!isLeadership) onSelectCapability(key as CapabilityKey);
+    if (isLeadership) {
+      track(TRACK_EVENTS.NAVIGATION_CLICK, {
+        section_id: 'enfoque',
+        cta_location: 'hero_map',
+      });
+    } else {
+      const capability = key as CapabilityKey;
+      onSelectCapability(capability);
+      track(TRACK_EVENTS.CAPABILITY_SELECT, {
+        capability,
+        cta_location: 'hero_map',
+      });
+    }
     const target = document.getElementById(
       isLeadership ? 'enfoque' : 'capacidades'
     );
@@ -65,16 +87,37 @@ export default function Hero({ onSelectCapability }: Props) {
             para clientes de distintas industrias.
           </p>
           <div className="hero-actions">
-            <a className="button primary" href="#experiencia">
+            <a
+              className="button primary"
+              href="#experiencia"
+              onClick={() =>
+                track(TRACK_EVENTS.NAVIGATION_CLICK, {
+                  section_id: 'experiencia',
+                  cta_location: 'hero',
+                })
+              }
+            >
               Ver experiencia <span className="arrow">↘</span>
             </a>
-            <a className="button" href="#proyectos">
+            <a
+              className="button"
+              href="#proyectos"
+              onClick={() =>
+                track(TRACK_EVENTS.NAVIGATION_CLICK, {
+                  section_id: 'proyectos',
+                  cta_location: 'hero',
+                })
+              }
+            >
               Proyectos <span className="arrow">↗</span>
             </a>
             <a
               className="button"
               href="/assets/documents/cv-diego-ivan-paez.pdf"
               download
+              onClick={() =>
+                track(TRACK_EVENTS.CV_DOWNLOAD, { cta_location: 'hero' })
+              }
             >
               Descargar CV <span className="arrow">↓</span>
             </a>
@@ -88,6 +131,12 @@ export default function Hero({ onSelectCapability }: Props) {
                   href={link.href}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() =>
+                    track(TRACK_EVENTS.SOCIAL_CLICK, {
+                      platform: link.platform,
+                      cta_location: 'hero',
+                    })
+                  }
                 >
                   {link.label}
                 </a>

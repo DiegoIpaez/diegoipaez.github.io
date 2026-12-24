@@ -1,3 +1,5 @@
+import { track } from '@/lib/analytics';
+import TRACK_EVENTS from '@/utils/constants/track.constant';
 import {
   CAPABILITIES,
   CAPABILITY_ORDER,
@@ -42,7 +44,13 @@ export default function Capabilities({ selected, onSelect }: Props) {
               className="capability-tab"
               data-capability={key}
               aria-pressed={selected === key}
-              onClick={() => onSelect(key)}
+              onClick={() => {
+                onSelect(key);
+                track(TRACK_EVENTS.CAPABILITY_SELECT, {
+                  capability: key,
+                  cta_location: 'capabilities',
+                });
+              }}
               type="button"
             >
               <span className="number mono">

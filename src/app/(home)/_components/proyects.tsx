@@ -17,7 +17,10 @@ export default function Proyects() {
         </p>
       </div>
       <div className="projects-grid">
-        <article className="project-card reveal">
+        <article
+          className="project-card reveal"
+          data-project-id="industrial_operations"
+        >
           <div>
             <div className="project-head mono">
               <span>CASE / 001</span>
@@ -39,7 +42,10 @@ export default function Proyects() {
             <span>Node-RED</span>
           </div>
         </article>
-        <article className="project-card reveal delay-1">
+        <article
+          className="project-card reveal delay-1"
+          data-project-id="service_billing"
+        >
           <div>
             <div className="project-head mono">
               <span>CASE / 002</span>
@@ -61,7 +67,7 @@ export default function Proyects() {
             <span>PostgreSQL</span>
           </div>
         </article>
-        <article className="project-card reveal">
+        <article className="project-card reveal" data-project-id="ai_assistant">
           <div>
             <div className="project-head mono">
               <span>CASE / 003</span>
@@ -84,7 +90,10 @@ export default function Proyects() {
             <span>OCR</span>
           </div>
         </article>
-        <article className="project-card reveal delay-1">
+        <article
+          className="project-card reveal delay-1"
+          data-project-id="mobile_apps"
+        >
           <div>
             <div className="project-head mono">
               <span>CASE / 004</span>
