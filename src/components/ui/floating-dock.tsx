@@ -150,7 +150,7 @@ function FloatingDockDesktop({
   return (
     <motion.nav
       aria-label={ariaLabel}
-      onMouseMove={(e) => mouseX.set(e.pageX)}
+      onMouseMove={(event) => mouseX.set(event.pageX)}
       onMouseLeave={() => mouseX.set(Infinity)}
       className={cn(
         'fixed bottom-[calc(14px+env(safe-area-inset-bottom,0px))] left-1/2 z-[60] hidden h-16 -translate-x-1/2 items-end gap-3 rounded-2xl border border-[var(--line)] bg-[var(--dock-bg)] px-3 pb-2.5 shadow-[inset_0_1px_0_var(--dock-highlight),var(--dock-shadow)] backdrop-blur-[18px] backdrop-saturate-[1.4] md:flex',

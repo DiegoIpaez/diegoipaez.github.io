@@ -15,7 +15,7 @@ export default function Hero({ onSelectCapability }: Props) {
   const links = [
     PROFILE.github ? { href: PROFILE.github, label: 'GitHub ↗' } : null,
     PROFILE.linkedin ? { href: PROFILE.linkedin, label: 'LinkedIn ↗' } : null,
-  ].filter((x) => x !== null);
+  ].filter((link) => link !== null);
 
   function activateNode(key: string) {
     const isLeadership = key === 'leadership';
@@ -37,9 +37,9 @@ export default function Hero({ onSelectCapability }: Props) {
       tabIndex: 0,
       'aria-label': label,
       onClick: () => activateNode(key),
-      onKeyDown: (e: React.KeyboardEvent<SVGGElement>) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
+      onKeyDown: (event: React.KeyboardEvent<SVGGElement>) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
           activateNode(key);
         }
       },

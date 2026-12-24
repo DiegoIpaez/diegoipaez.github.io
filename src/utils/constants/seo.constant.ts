@@ -7,13 +7,11 @@ export const SEO = {
   description:
     'Diego Iván Páez (Diego Paez) — Desarrollador Full Stack y Tech Lead. Dev de productos web, mobile e IA con Next.js, NestJS, TypeScript y PostgreSQL. Tucumán, Argentina.',
   keywords: [
-    // Nombre y variantes
     'Diego Páez',
     'Diego Paez',
     'Diego Iván Páez',
     'Diego Ivan Paez',
     'Diego Ipaez',
-    // Roles (español e inglés)
     'desarrollador full stack',
     'programador',
     'ingeniero de software',
@@ -27,12 +25,10 @@ export const SEO = {
     'líder técnico',
     'desarrollador web',
     'desarrollador mobile',
-    // Local
     'desarrollador Argentina',
     'desarrollador Tucumán',
     'programador Tucumán',
     'full stack developer Argentina',
-    // Tecnologías
     'Next.js',
     'NestJS',
     'React',

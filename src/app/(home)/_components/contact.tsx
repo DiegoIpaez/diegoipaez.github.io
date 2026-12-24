@@ -9,7 +9,7 @@ export default function Contact() {
   const socialLinks = [
     PROFILE.linkedin ? { href: PROFILE.linkedin, label: 'LinkedIn ↗' } : null,
     PROFILE.github ? { href: PROFILE.github, label: 'GitHub ↗' } : null,
-  ].filter((x) => x !== null);
+  ].filter((link) => link !== null);
 
   async function copyEmail() {
     if (!PROFILE.email) return;
@@ -17,7 +17,6 @@ export default function Contact() {
       await navigator.clipboard.writeText(PROFILE.email);
       setCopied(true);
     } catch {
-      // Fallback: show the email as the button label (matches previous behavior)
       setCopied(false);
       window.prompt('Copiá el email:', PROFILE.email);
     }

@@ -36,7 +36,7 @@ export default function Capabilities({ selected, onSelect }: Props) {
           role="group"
           aria-label="Áreas de conocimiento"
         >
-          {CAPABILITY_ORDER.map((key, i) => (
+          {CAPABILITY_ORDER.map((key, index) => (
             <button
               key={key}
               className="capability-tab"
@@ -46,7 +46,7 @@ export default function Capabilities({ selected, onSelect }: Props) {
               type="button"
             >
               <span className="number mono">
-                {String(i + 1).padStart(2, '0')}
+                {String(index + 1).padStart(2, '0')}
               </span>
               <strong>{CAPABILITIES[key].title}</strong>
               <span className="plus">↗</span>
