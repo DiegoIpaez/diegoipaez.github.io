@@ -1,27 +1,42 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { PROFILE } from "../utils/constants/profile.constant";
+import { useState } from 'react';
+import { track, type SocialPlatform } from '@/lib/analytics';
+import TRACK_EVENTS from '@/utils/constants/track.constant';
+import { PROFILE } from '@/utils/constants/profile.constant';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
 
-  const socialLinks = [
+  const socialLinks: {
+    href: string;
+    label: string;
+    platform: SocialPlatform;
+  }[] = [
     PROFILE.linkedin
-      ? { href: PROFILE.linkedin, label: "LinkedIn ↗" }
+      ? {
+          href: PROFILE.linkedin,
+          label: 'LinkedIn ↗',
+          platform: 'linkedin' as const,
+        }
       : null,
-    PROFILE.github ? { href: PROFILE.github, label: "GitHub ↗" } : null,
-  ].filter((x) => x !== null);
+    PROFILE.github
+      ? { href: PROFILE.github, label: 'GitHub ↗', platform: 'github' as const }
+      : null,
+  ].filter((link) => link !== null);
 
   async function copyEmail() {
     if (!PROFILE.email) return;
+    track(TRACK_EVENTS.CONTACT_CLICK, {
+      contact_method: 'email_copy',
+      cta_location: 'contact',
+    });
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setCopied(true);
     } catch {
-      // Fallback: show the email as the button label (matches previous behavior)
       setCopied(false);
-      window.prompt("Copiá el email:", PROFILE.email);
+      window.prompt('Copiá el email:', PROFILE.email);
     }
   }
 
@@ -47,11 +62,22 @@ export default function Contact() {
                   className="button primary"
                   id="emailLink"
                   href={`mailto:${PROFILE.email}`}
+                  onClick={() =>
+                    track(TRACK_EVENTS.CONTACT_CLICK, {
+                      contact_method: 'email_link',
+                      cta_location: 'contact',
+                    })
+                  }
                 >
                   Hablemos <span className="arrow">↗</span>
                 </a>
-                <button className="button" id="copyEmail" type="button" onClick={copyEmail}>
-                  {copied ? "Copiado" : "Copiar email"}
+                <button
+                  className="button"
+                  id="copyEmail"
+                  type="button"
+                  onClick={copyEmail}
+                >
+                  {copied ? 'Copiado' : 'Copiar email'}
                 </button>
               </>
             ) : null}
@@ -64,6 +90,12 @@ export default function Contact() {
                   href={link.href}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() =>
+                    track(TRACK_EVENTS.SOCIAL_CLICK, {
+                      platform: link.platform,
+                      cta_location: 'contact',
+                    })
+                  }
                 >
                   {link.label}
                 </a>

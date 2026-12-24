@@ -1,13 +1,13 @@
-import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/utils/constants/profile.constant";
+import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/utils/constants/profile.constant';
 
-export const dynamic = "force-static";
+export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
-      userAgent: "*",
-      allow: "/",
+      userAgent: '*',
+      allow: '/',
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

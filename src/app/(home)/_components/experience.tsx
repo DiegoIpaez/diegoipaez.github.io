@@ -5,8 +5,8 @@ export default function Experience() {
         <div className="reveal">
           <span className="section-kicker mono">01 / EXPERIENCIA</span>
           <h2>
-            Una trayectoria construida desde{" "}
-            <span style={{ color: "var(--accent)" }}>distintas capas.</span>
+            Una trayectoria construida desde{' '}
+            <span style={{ color: 'var(--accent)' }}>distintas capas.</span>
           </h2>
         </div>
         <p className="reveal">
@@ -35,8 +35,8 @@ export default function Experience() {
             <p>Rolling Code Studio · mar 2022 – 2024</p>
           </div>
           <p className="experience-description">
-            Aplicaciones web con MERN y PERN, luego mobile con Expo e Ionic,
-            con despliegue en Android e iOS. Ya organizaba proyectos y revisaba
+            Aplicaciones web con MERN y PERN, luego mobile con Expo e Ionic, con
+            despliegue en Android e iOS. Ya organizaba proyectos y revisaba
             código, lo que derivó en el rol de lead.
           </p>
           <span className="experience-arrow">↗</span>

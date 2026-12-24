@@ -20,7 +20,7 @@ export async function getFirebaseAnalytics() {
 
 export async function trackEvent(
   eventName: string,
-  parameters?: Record<string, string | number | boolean>,
+  parameters?: Record<string, string | number | boolean>
 ) {
   const analytics = await getFirebaseAnalytics();
   if (!analytics) return;

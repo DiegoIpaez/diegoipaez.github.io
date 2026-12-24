@@ -1,9 +1,11 @@
+import { track } from '@/lib/analytics';
+import TRACK_EVENTS from '@/utils/constants/track.constant';
 import {
   CAPABILITIES,
   CAPABILITY_ORDER,
   type CapabilityKey,
-} from "../utils/constants/capabilities.constant";
-import { STACK } from "../utils/constants/stack.constant";
+} from '@/utils/constants/capabilities.constant';
+import { STACK } from '@/utils/constants/stack.constant';
 
 type Props = {
   selected: CapabilityKey;
@@ -22,7 +24,7 @@ export default function Capabilities({ selected, onSelect }: Props) {
           <h2>
             Áreas distintas.
             <br />
-            <span style={{ color: "var(--accent)" }}>Una visión integral.</span>
+            <span style={{ color: 'var(--accent)' }}>Una visión integral.</span>
           </h2>
         </div>
         <p className="reveal">
@@ -36,16 +38,24 @@ export default function Capabilities({ selected, onSelect }: Props) {
           role="group"
           aria-label="Áreas de conocimiento"
         >
-          {CAPABILITY_ORDER.map((key, i) => (
+          {CAPABILITY_ORDER.map((key, index) => (
             <button
               key={key}
               className="capability-tab"
               data-capability={key}
               aria-pressed={selected === key}
-              onClick={() => onSelect(key)}
+              onClick={() => {
+                onSelect(key);
+                track(TRACK_EVENTS.CAPABILITY_SELECT, {
+                  capability: key,
+                  cta_location: 'capabilities',
+                });
+              }}
               type="button"
             >
-              <span className="number mono">{String(i + 1).padStart(2, "0")}</span>
+              <span className="number mono">
+                {String(index + 1).padStart(2, '0')}
+              </span>
               <strong>{CAPABILITIES[key].title}</strong>
               <span className="plus">↗</span>
             </button>
@@ -53,7 +63,7 @@ export default function Capabilities({ selected, onSelect }: Props) {
         </div>
         <article className="capability-detail reveal" aria-live="polite">
           <div className="detail-index mono" id="capabilityIndex">
-            {`AREA ${String(index).padStart(2, "0")} / ${String(CAPABILITY_ORDER.length).padStart(2, "0")}`}
+            {`AREA ${String(index).padStart(2, '0')} / ${String(CAPABILITY_ORDER.length).padStart(2, '0')}`}
           </div>
           <h3 id="capabilityTitle">{item.title}</h3>
           <p id="capabilityDescription">{item.description}</p>

@@ -1,31 +1,34 @@
-"use client";
+'use client';
 
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { useTheme } from "next-themes";
-import { FloatingDock } from "@/components/ui/floating-dock";
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useTheme } from 'next-themes';
+import { FloatingDock } from '@/components/ui/floating-dock';
+import { track } from '@/lib/analytics';
+import TRACK_EVENTS from '@/utils/constants/track.constant';
 
 const emptySubscribe = () => () => {};
 
 const NAV_ITEMS = [
-  { href: "#inicio", label: "Inicio", icon: HomeIcon },
-  { href: "#experiencia", label: "Experiencia", icon: BriefcaseIcon },
-  { href: "#capacidades", label: "Capacidades", icon: LayersIcon },
-  { href: "#proyectos", label: "Proyectos", icon: FolderIcon },
-  { href: "#contacto", label: "Contacto", icon: MailIcon },
+  { href: '#inicio', label: 'Inicio', icon: HomeIcon },
+  { href: '#experiencia', label: 'Experiencia', icon: BriefcaseIcon },
+  { href: '#capacidades', label: 'Capacidades', icon: LayersIcon },
+  { href: '#proyectos', label: 'Proyectos', icon: FolderIcon },
+  { href: '#contacto', label: 'Contacto', icon: MailIcon },
 ];
 
-const SECTION_IDS = [
-  ...NAV_ITEMS.map((item) => item.href.slice(1)),
-  "enfoque",
-];
+const SECTION_IDS = [...NAV_ITEMS.map((item) => item.href.slice(1)), 'enfoque'];
 
 export default function Dock() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const { resolvedTheme, setTheme } = useTheme();
-  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   useEffect(() => {
-    if (!("IntersectionObserver" in window)) return;
+    if (!('IntersectionObserver' in window)) return;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -35,7 +38,7 @@ export default function Dock() {
           setActiveId(inNav ? id : null);
         });
       },
-      { rootMargin: "-45% 0px -45% 0px" },
+      { rootMargin: '-45% 0px -45% 0px' }
     );
     SECTION_IDS.forEach((id) => {
       const el = document.getElementById(id);
@@ -44,8 +47,8 @@ export default function Dock() {
     return () => observer.disconnect();
   }, []);
 
-  const isDark = !mounted || resolvedTheme !== "light";
-  const themeLabel = isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
+  const isDark = !mounted || resolvedTheme !== 'light';
+  const themeLabel = isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
   const ThemeIcon = isDark ? MoonIcon : SunIcon;
 
   return (
@@ -58,14 +61,24 @@ export default function Dock() {
           href,
           icon: <Icon aria-hidden="true" />,
           active: activeId === id,
-          onClick: () => setActiveId(id),
+          onClick: () => {
+            setActiveId(id);
+            track(TRACK_EVENTS.NAVIGATION_CLICK, {
+              section_id: id,
+              cta_location: 'dock',
+            });
+          },
         };
       })}
       actionItems={[
         {
           title: themeLabel,
           icon: <ThemeIcon aria-hidden="true" />,
-          onClick: () => setTheme(isDark ? "light" : "dark"),
+          onClick: () => {
+            const theme = isDark ? 'light' : 'dark';
+            setTheme(theme);
+            track(TRACK_EVENTS.THEME_CHANGE, { theme });
+          },
         },
       ]}
     />
