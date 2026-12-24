@@ -1,11 +1,11 @@
 'use client';
 
-import { PROFILE } from '../utils/constants/profile.constant';
+import { PROFILE } from '@/utils/constants/profile.constant';
 import {
   CAPABILITIES,
   type CapabilityKey,
-} from '../utils/constants/capabilities.constant';
-import { BackgroundBeamsWithCollision } from './ui/background-beams-with-collision';
+} from '@/utils/constants/capabilities.constant';
+import { BackgroundBeamsWithCollision } from '@/components/ui/background-beams-with-collision';
 
 type Props = {
   onSelectCapability: (key: CapabilityKey) => void;

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { PROFILE } from '../utils/constants/profile.constant';
+import { PROFILE } from '@/utils/constants/profile.constant';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);

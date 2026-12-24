@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import Dock from '../../components/dock';
-import { AuroraBackground } from '../../components/ui/aurora-background';
-import Footer from '../../components/footer';
-import ScrollProgress from '../../components/scroll-progress';
-import FluidCursor from '../../components/fluid-cursor';
+import Dock from '@/components/dock';
+import { AuroraBackground } from '@/components/ui/aurora-background';
+import Footer from '@/components/footer';
+import ScrollProgress from '@/components/scroll-progress';
+import FluidCursor from '@/components/fluid-cursor';
 
 export const metadata: Metadata = {
   title: 'Diego Paez — Full Stack Developer & Tech Lead',

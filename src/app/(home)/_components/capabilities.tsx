@@ -2,8 +2,8 @@ import {
   CAPABILITIES,
   CAPABILITY_ORDER,
   type CapabilityKey,
-} from '../utils/constants/capabilities.constant';
-import { STACK } from '../utils/constants/stack.constant';
+} from '@/utils/constants/capabilities.constant';
+import { STACK } from '@/utils/constants/stack.constant';
 
 type Props = {
   selected: CapabilityKey;
