@@ -1,6 +1,8 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? 'https://diegoipaez.github.io';
 
+export const REPO_URL = 'https://github.com/DiegoIpaez/diegoipaez.github.io';
+
 export const PROFILE = {
   name: 'Diego Iván Páez',
   displayName: 'Diego Páez',
