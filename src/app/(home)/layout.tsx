@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Dock from '@/components/dock';
-import { AuroraBackground } from '@/components/ui/aurora-background';
 import Footer from '@/components/footer';
 import ScrollProgress from '@/components/scroll-progress';
 import FluidCursor from '@/components/fluid-cursor';
@@ -21,14 +20,12 @@ export default function LayoutHome({
   return (
     <>
       <FluidCursor />
-      <AuroraBackground>
-        <ScrollProgress />
-        <Dock />
-        {children}
-        <Footer />
-        <Mascot />
-        <Terminal />
-      </AuroraBackground>
+      <ScrollProgress />
+      <Dock />
+      {children}
+      <Footer />
+      <Mascot />
+      <Terminal />
     </>
   );
 }

@@ -13,7 +13,12 @@ const FILLS: Record<string, string> = {
 
 export function PixelSprite({ frame }: { frame: readonly string[] }) {
   return (
-    <svg viewBox="0 0 24 24" shapeRendering="crispEdges" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className="size-full"
+    >
       {Object.entries(toPaths(frame)).map(([letter, path]) => (
         <path key={letter} d={path} fill={FILLS[letter]} />
       ))}

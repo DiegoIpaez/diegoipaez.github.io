@@ -4,6 +4,15 @@ import { PROFILE, SITE_URL } from '@/utils/constants/profile.constant';
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_ALT = `${PROFILE.name} — ${PROFILE.roleEs}`;
 
+const COLORS = {
+  background: '#111116',
+  border: '#393844',
+  foreground: '#f4f0e8',
+  secondary: '#b8b5c1',
+  muted: '#9794a2',
+  primary: '#9a90ff',
+};
+
 const STACK = [
   'Next.js',
   'NestJS',
@@ -23,9 +32,8 @@ export function renderOgImage() {
         flexDirection: 'column',
         justifyContent: 'space-between',
         padding: '70px 76px',
-        background:
-          'linear-gradient(135deg, #14181a 0%, #1b2022 55%, #0f1214 100%)',
-        color: '#eceae7',
+        background: COLORS.background,
+        color: COLORS.foreground,
         fontFamily: 'sans-serif',
       }}
     >
@@ -37,11 +45,11 @@ export function renderOgImage() {
           fontSize: 20,
           letterSpacing: 4,
           textTransform: 'uppercase',
-          color: '#a6aeaf',
+          color: COLORS.secondary,
         }}
       >
         <span>Portfolio / {new Date().getFullYear()}</span>
-        <span style={{ color: '#6f93ff' }}>
+        <span style={{ color: COLORS.primary }}>
           {SITE_URL.replace(/^https?:\/\//, '')}
         </span>
       </div>
@@ -65,7 +73,7 @@ export function renderOgImage() {
             fontWeight: 700,
             letterSpacing: -5,
             lineHeight: 1,
-            color: '#6f93ff',
+            color: COLORS.primary,
           }}
         >
           <span>Páez</span>
@@ -75,7 +83,7 @@ export function renderOgImage() {
             display: 'flex',
             marginTop: 20,
             fontSize: 32,
-            color: '#eceae7',
+            color: COLORS.foreground,
           }}
         >
           <span>Desarrollador Full Stack &amp; Tech Lead</span>
@@ -87,7 +95,7 @@ export function renderOgImage() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          borderTop: '1px solid #2a3133',
+          borderTop: `1px solid ${COLORS.border}`,
           paddingTop: 24,
         }}
       >
@@ -97,7 +105,7 @@ export function renderOgImage() {
             gap: 12,
             flexWrap: 'wrap',
             fontSize: 18,
-            color: '#a6aeaf',
+            color: COLORS.secondary,
           }}
         >
           {STACK.map((item) => (
@@ -106,7 +114,7 @@ export function renderOgImage() {
               style={{
                 display: 'flex',
                 padding: '8px 14px',
-                border: '1px solid #2a3133',
+                border: `1px solid ${COLORS.border}`,
                 borderRadius: 999,
               }}
             >
@@ -114,7 +122,7 @@ export function renderOgImage() {
             </span>
           ))}
         </div>
-        <span style={{ display: 'flex', fontSize: 18, color: '#7f888a' }}>
+        <span style={{ display: 'flex', fontSize: 18, color: COLORS.muted }}>
           Tucumán, Argentina
         </span>
       </div>

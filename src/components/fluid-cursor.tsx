@@ -8,7 +8,10 @@ export default function FluidCursor() {
   useFluidCursor(canvasRef);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[1]">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-(--z-cursor)"
+    >
       <canvas ref={canvasRef} id="fluid" className="h-full w-full" />
     </div>
   );
