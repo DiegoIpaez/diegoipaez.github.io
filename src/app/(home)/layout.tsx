@@ -4,6 +4,7 @@ import { AuroraBackground } from '@/components/ui/aurora-background';
 import Footer from '@/components/footer';
 import ScrollProgress from '@/components/scroll-progress';
 import FluidCursor from '@/components/fluid-cursor';
+import Mascot from '@/components/mascot/mascot';
 import Terminal from '@/components/terminal/terminal';
 
 export const metadata: Metadata = {
@@ -25,6 +26,7 @@ export default function LayoutHome({
         <Dock />
         {children}
         <Footer />
+        <Mascot />
         <Terminal />
       </AuroraBackground>
     </>
