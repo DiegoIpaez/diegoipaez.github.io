@@ -4,6 +4,7 @@ import { AuroraBackground } from '@/components/ui/aurora-background';
 import Footer from '@/components/footer';
 import ScrollProgress from '@/components/scroll-progress';
 import FluidCursor from '@/components/fluid-cursor';
+import Terminal from '@/components/terminal/terminal';
 
 export const metadata: Metadata = {
   title: 'Diego Paez — Full Stack Developer & Tech Lead',
@@ -24,6 +25,7 @@ export default function LayoutHome({
         <Dock />
         {children}
         <Footer />
+        <Terminal />
       </AuroraBackground>
     </>
   );
