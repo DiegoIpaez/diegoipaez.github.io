@@ -1,28 +1,10 @@
 import type { Metadata, Viewport } from 'next';
-import { DM_Mono, DM_Sans, Space_Grotesk } from 'next/font/google';
 import ThemeProvider from '@/components/providers/theme-provider';
 import { AnalyticsProvider } from '@/components/providers/analytics-provider';
 import { PROFILE, SITE_URL } from '@/utils/constants/profile.constant';
 import { SEO } from '@/utils/constants/seo.constant';
+import { FONT_VARIABLES } from './fonts';
 import './globals.css';
-
-const dmMono = DM_Mono({
-  variable: '--font-dm-mono',
-  subsets: ['latin'],
-  weight: ['400', '500'],
-});
-
-const dmSans = DM_Sans({
-  variable: '--font-dm-sans',
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: '--font-space-grotesk',
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -127,8 +109,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f4f3ef' },
-    { media: '(prefers-color-scheme: dark)', color: '#14181a' },
+    { media: '(prefers-color-scheme: light)', color: '#faf9f5' },
+    { media: '(prefers-color-scheme: dark)', color: '#111116' },
   ],
 };
 
@@ -137,22 +119,11 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html
       lang="es-AR"
       suppressHydrationWarning
-      className={`
-        ${dmMono.variable}
-        ${dmSans.variable}
-        ${spaceGrotesk.variable}
-        h-full antialiased
-      `}
+      className={`${FONT_VARIABLES} h-full antialiased`}
     >
       <body>
         <AnalyticsProvider />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

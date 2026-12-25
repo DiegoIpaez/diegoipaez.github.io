@@ -3,9 +3,11 @@
 import { cn } from '@/lib/utils';
 import {
   AnimatePresence,
+  MotionConfig,
   MotionValue,
   motion,
   useMotionValue,
+  useReducedMotion,
   useSpring,
   useTransform,
 } from 'motion/react';
@@ -33,7 +35,10 @@ export function FloatingDock({
   ariaLabel?: string;
 }) {
   return (
-    <>
+    <MotionConfig
+      reducedMotion="user"
+      transition={{ duration: 0.15, ease: [0.2, 0, 0, 1] }}
+    >
       <FloatingDockDesktop
         items={items}
         actionItems={actionItems}
@@ -46,7 +51,7 @@ export function FloatingDock({
         className={mobileClassName}
         ariaLabel={ariaLabel}
       />
-    </>
+    </MotionConfig>
   );
 }
 
@@ -65,7 +70,7 @@ function FloatingDockMobile({
     <nav
       aria-label={ariaLabel}
       className={cn(
-        'fixed inset-x-0 bottom-[calc(10px+env(safe-area-inset-bottom,0px))] z-[60] mx-auto flex w-[calc(100%-20px)] max-w-[430px] items-center gap-1 rounded-2xl border border-[var(--line)] bg-[var(--dock-bg)] px-2 py-2 shadow-[inset_0_1px_0_var(--dock-highlight),var(--dock-shadow)] backdrop-blur-[18px] backdrop-saturate-[1.4] md:hidden',
+        'fixed inset-x-0 bottom-[calc(10px+env(safe-area-inset-bottom,0px))] z-(--z-header) mx-auto flex w-[calc(100%-20px)] max-w-[430px] items-center gap-1 rounded-xl border bg-surface-elevated p-2 shadow-lg md:hidden',
         className
       )}
     >
@@ -74,10 +79,7 @@ function FloatingDockMobile({
       ))}
       {actionItems.length > 0 ? (
         <>
-          <span
-            aria-hidden="true"
-            className="mx-0.5 h-7 w-px shrink-0 bg-[var(--line)]"
-          />
+          <span aria-hidden="true" className="h-6 w-px shrink-0 bg-border" />
           {actionItems.map((item) => (
             <DockItemMobile key={item.href ?? item.title} item={item} />
           ))}
@@ -89,9 +91,9 @@ function FloatingDockMobile({
 
 function DockItemMobile({ item }: { item: FloatingDockItem }) {
   const className = cn(
-    'flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[var(--muted)] transition-colors',
-    'hover:bg-[var(--hover-bg)] hover:text-[var(--ink)]',
-    item.active && 'bg-[var(--accent-soft)] text-[var(--accent)]'
+    'flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-md px-1 text-foreground-secondary transition-colors duration-(--duration-base)',
+    'hover:bg-surface-hover hover:text-foreground',
+    item.active && 'bg-surface-hover text-primary-text hover:text-primary-text'
   );
   const content = (
     <>
@@ -146,14 +148,17 @@ function FloatingDockDesktop({
   ariaLabel: string;
 }) {
   const mouseX = useMotionValue(Infinity);
+  const reducedMotion = useReducedMotion();
 
   return (
     <motion.nav
       aria-label={ariaLabel}
-      onMouseMove={(event) => mouseX.set(event.pageX)}
+      onMouseMove={(event) => {
+        if (!reducedMotion) mouseX.set(event.pageX);
+      }}
       onMouseLeave={() => mouseX.set(Infinity)}
       className={cn(
-        'fixed bottom-[calc(14px+env(safe-area-inset-bottom,0px))] left-1/2 z-[60] hidden h-16 -translate-x-1/2 items-end gap-3 rounded-2xl border border-[var(--line)] bg-[var(--dock-bg)] px-3 pb-2.5 shadow-[inset_0_1px_0_var(--dock-highlight),var(--dock-shadow)] backdrop-blur-[18px] backdrop-saturate-[1.4] md:flex',
+        'fixed bottom-[calc(14px+env(safe-area-inset-bottom,0px))] left-1/2 z-(--z-header) hidden h-16 -translate-x-1/2 items-end gap-3 rounded-xl border bg-surface-elevated px-3 pb-2 shadow-lg md:flex',
         className
       )}
     >
@@ -168,7 +173,7 @@ function FloatingDockDesktop({
         <>
           <span
             aria-hidden="true"
-            className="mb-2 h-7 w-px shrink-0 self-center bg-[var(--line)]"
+            className="mb-3 h-5 w-px shrink-0 bg-border"
           />
           {actionItems.map((item) => (
             <IconContainer
@@ -206,17 +211,17 @@ function IconContainer({
     return val - bounds.x - bounds.width / 2;
   });
 
-  const widthTransform = useTransform(distance, [-150, 0, 150], [44, 72, 44]);
-  const heightTransform = useTransform(distance, [-150, 0, 150], [44, 72, 44]);
+  const widthTransform = useTransform(distance, [-150, 0, 150], [44, 56, 44]);
+  const heightTransform = useTransform(distance, [-150, 0, 150], [44, 56, 44]);
   const widthTransformIcon = useTransform(
     distance,
     [-150, 0, 150],
-    [20, 34, 20]
+    [20, 24, 20]
   );
   const heightTransformIcon = useTransform(
     distance,
     [-150, 0, 150],
-    [20, 34, 20]
+    [20, 24, 20]
   );
 
   const width = useSpring(widthTransform, {
@@ -249,17 +254,17 @@ function IconContainer({
     onMouseLeave: () => setHovered(false),
     onFocus: () => setHovered(true),
     onBlur: () => setHovered(false),
-    className: 'focus-visible:outline-offset-4',
+    className: 'cursor-pointer rounded-full',
   } as const;
 
   const inner = (
     <motion.div
       style={{ width, height }}
       className={cn(
-        'relative flex aspect-square items-center justify-center rounded-full border border-transparent transition-colors',
+        'relative flex aspect-square items-center justify-center rounded-full transition-colors duration-(--duration-base)',
         active
-          ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[rgba(var(--accent-rgb),0.18)]'
-          : 'bg-[var(--surface-soft)] text-[var(--muted)] hover:bg-[var(--hover-bg)] hover:text-[var(--ink)] hover:border-[var(--line)]'
+          ? 'bg-surface-hover text-primary-text'
+          : 'text-foreground-secondary hover:bg-surface-hover hover:text-foreground'
       )}
     >
       <AnimatePresence>
@@ -268,7 +273,7 @@ function IconContainer({
             initial={{ opacity: 0, y: 10, x: '-50%' }}
             animate={{ opacity: 1, y: 0, x: '-50%' }}
             exit={{ opacity: 0, y: 2, x: '-50%' }}
-            className="absolute -top-9 left-1/2 w-fit whitespace-pre rounded-md border border-[var(--line)] bg-[var(--surface)] px-2 py-0.5 text-[10px] font-medium tracking-[0.02em] text-[var(--ink)] shadow-sm"
+            className="absolute -top-9 left-1/2 w-fit whitespace-pre rounded-sm border bg-surface-elevated px-2 py-1 text-xs font-medium text-foreground shadow-sm"
           >
             {title}
           </motion.div>

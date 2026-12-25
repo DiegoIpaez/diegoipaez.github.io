@@ -19,20 +19,16 @@ export default function Portfolio() {
     <>
       <RevealObserver />
       <EngagementObserver />
-      <main>
-        <div className="shell">
-          <Hero onSelectCapability={setSelectedCapability} />
-        </div>
-        <div className="shell">
-          <Experience />
-          <Capabilities
-            selected={selectedCapability}
-            onSelect={setSelectedCapability}
-          />
-          <Proyects />
-          <Approach />
-          <Contact />
-        </div>
+      <main className="container-page">
+        <Hero onSelectCapability={setSelectedCapability} />
+        <Experience />
+        <Capabilities
+          selected={selectedCapability}
+          onSelect={setSelectedCapability}
+        />
+        <Proyects />
+        <Approach />
+        <Contact />
       </main>
     </>
   );

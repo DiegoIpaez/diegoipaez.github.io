@@ -6,3 +6,6 @@ public
 # Fuera del alcance del formateo
 *.md
 .github
+
+# Material de trabajo local
+.agents

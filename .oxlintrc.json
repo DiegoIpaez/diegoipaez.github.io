@@ -4,7 +4,13 @@
   "categories": {
     "correctness": "off"
   },
-  "ignorePatterns": [".next/**", "out/**", "build/**", "next-env.d.ts"],
+  "ignorePatterns": [
+    ".next/**",
+    "out/**",
+    "build/**",
+    "public/**",
+    "next-env.d.ts"
+  ],
   "rules": {
     "react/display-name": "error",
     "react/jsx-key": "error",

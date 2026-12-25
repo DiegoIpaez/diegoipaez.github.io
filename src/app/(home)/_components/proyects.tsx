@@ -1,126 +1,84 @@
+import { BadgeList } from '@/components/ui/badge';
+import { Card } from '@/components/ui/card';
+import { Eyebrow } from '@/components/ui/eyebrow';
+import { Section, SectionHeader } from '@/components/ui/section';
+
+/** `id` is sent to analytics, see `docs/analytics.md`. */
+const PROJECTS = [
+  {
+    id: 'industrial_operations',
+    category: 'INDUSTRIAL SYSTEMS',
+    title: 'Operaciones y gestión industrial',
+    description:
+      'Sistema web para seguimiento operativo en planta. Integra fuentes de datos y automatiza procesos con Node-RED.',
+    stack: ['Next.js', 'Prisma', 'SQL Server', 'Node-RED'],
+  },
+  {
+    id: 'service_billing',
+    category: 'BUSINESS MANAGEMENT',
+    title: 'Gestión de servicios y facturación',
+    description:
+      'Aplicación de gestión de clientes, servicios, órdenes de trabajo y facturación.',
+    stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL'],
+  },
+  {
+    id: 'ai_assistant',
+    category: 'ARTIFICIAL INTELLIGENCE',
+    title: 'Asistente de conocimiento con IA',
+    description:
+      'Proyecto interno: asistente conversacional con buscador RAG, OCR para leer documentos y un modelo de audio para consultas por voz.',
+    stack: ['Python', 'FastAPI', 'MongoDB', 'RAG', 'OCR'],
+  },
+  {
+    id: 'mobile_apps',
+    category: 'MOBILE DELIVERY',
+    title: 'Más de 15 apps publicadas en tiendas',
+    description:
+      'Aplicaciones para Google Play y App Store con notificaciones, funciones nativas del dispositivo y Firebase.',
+    stack: ['Ionic', 'Angular', 'Capacitor', 'Firebase', 'Expo'],
+  },
+];
+
 export default function Proyects() {
   return (
-    <section className="section" id="proyectos">
-      <div className="section-header">
-        <div className="reveal">
-          <span className="section-kicker mono">03 / PROYECTOS</span>
-          <h2>
+    <Section id="proyectos">
+      <SectionHeader
+        label="03 / PROYECTOS"
+        title={
+          <>
             Problemas reales.
             <br />
-            <span style={{ color: 'var(--accent)' }}>Casos concretos.</span>
-          </h2>
-        </div>
-        <p className="reveal">
-          Una selección de dominios y desafíos en los que participé. Cada caso
-          representa distintas decisiones de producto, arquitectura e
-          implementación.
-        </p>
+          </>
+        }
+        highlight="Casos concretos."
+        description="Una selección de dominios y desafíos en los que participé. Cada caso representa distintas decisiones de producto, arquitectura e implementación."
+      />
+      <div className="grid gap-4 md:grid-cols-2">
+        {PROJECTS.map((project, index) => (
+          <Card
+            key={project.id}
+            data-project-id={project.id}
+            className="reveal flex flex-col"
+          >
+            <div className="flex justify-between gap-3">
+              <Eyebrow>{`CASE / ${String(index + 1).padStart(3, '0')}`}</Eyebrow>
+              <Eyebrow className="text-right">{project.category}</Eyebrow>
+            </div>
+            <div className="my-6 grid size-12 place-items-center rounded-md border font-heading text-lg font-medium text-primary-text">
+              {String(index + 1).padStart(2, '0')}
+            </div>
+            <h3 className="text-2xl font-semibold">{project.title}</h3>
+            <p className="mt-3 mb-6 text-foreground-secondary">
+              {project.description}
+            </p>
+            <BadgeList items={project.stack} className="mt-auto" />
+          </Card>
+        ))}
       </div>
-      <div className="projects-grid">
-        <article
-          className="project-card reveal"
-          data-project-id="industrial_operations"
-        >
-          <div>
-            <div className="project-head mono">
-              <span>CASE / 001</span>
-              <span>INDUSTRIAL SYSTEMS</span>
-            </div>
-            <div className="project-symbol">
-              <span>01</span>
-            </div>
-            <h3>Operaciones y gestión industrial</h3>
-            <p>
-              Sistema web para seguimiento operativo en planta. Integra fuentes
-              de datos y automatiza procesos con Node-RED.{' '}
-            </p>
-          </div>
-          <div className="project-footer">
-            <span>Next.js</span>
-            <span>Prisma</span>
-            <span>SQL Server</span>
-            <span>Node-RED</span>
-          </div>
-        </article>
-        <article
-          className="project-card reveal delay-1"
-          data-project-id="service_billing"
-        >
-          <div>
-            <div className="project-head mono">
-              <span>CASE / 002</span>
-              <span>BUSINESS MANAGEMENT</span>
-            </div>
-            <div className="project-symbol">
-              <span>02</span>
-            </div>
-            <h3>Gestión de servicios y facturación</h3>
-            <p>
-              Aplicación de gestión de clientes, servicios, órdenes de trabajo y
-              facturación.{' '}
-            </p>
-          </div>
-          <div className="project-footer">
-            <span>Next.js</span>
-            <span>TypeScript</span>
-            <span>Prisma</span>
-            <span>PostgreSQL</span>
-          </div>
-        </article>
-        <article className="project-card reveal" data-project-id="ai_assistant">
-          <div>
-            <div className="project-head mono">
-              <span>CASE / 003</span>
-              <span>ARTIFICIAL INTELLIGENCE</span>
-            </div>
-            <div className="project-symbol">
-              <span>03</span>
-            </div>
-            <h3>Asistente de conocimiento con IA</h3>
-            <p>
-              Proyecto interno: asistente conversacional con buscador RAG, OCR
-              para leer documentos y un modelo de audio para consultas por voz.
-            </p>
-          </div>
-          <div className="project-footer">
-            <span>Python</span>
-            <span>FastAPI</span>
-            <span>MongoDB</span>
-            <span>RAG</span>
-            <span>OCR</span>
-          </div>
-        </article>
-        <article
-          className="project-card reveal delay-1"
-          data-project-id="mobile_apps"
-        >
-          <div>
-            <div className="project-head mono">
-              <span>CASE / 004</span>
-              <span>MOBILE DELIVERY</span>
-            </div>
-            <div className="project-symbol">
-              <span>04</span>
-            </div>
-            <h3>Más de 15 apps publicadas en tiendas</h3>
-            <p>
-              Aplicaciones para Google Play y App Store con notificaciones,
-              funciones nativas del dispositivo y Firebase.
-            </p>
-          </div>
-          <div className="project-footer">
-            <span>Ionic</span>
-            <span>Angular</span>
-            <span>Capacitor</span>
-            <span>Firebase</span>
-            <span>Expo</span>
-          </div>
-        </article>
-      </div>
-      <p className="project-note mono">
+      <p className="mt-6 text-sm text-foreground-muted">
         Los casos se describen sin información confidencial de clientes o
         productos.
       </p>
-    </section>
+    </Section>
   );
 }

@@ -1327,40 +1327,13 @@ function startFluidCursor(canvas: HTMLCanvasElement): (() => void) | undefined {
   }
 
   function generateColor(): RGBColor {
-    const color = HSVtoRGB(Math.random(), 1.0, 1.0);
-    color.r *= 0.15;
-    color.g *= 0.15;
-    color.b *= 0.15;
-    return color;
-  }
-
-  function HSVtoRGB(
-    hue: number,
-    saturation: number,
-    brightness: number
-  ): RGBColor {
-    const sector = Math.floor(hue * 6);
-    const fraction = hue * 6 - sector;
-    const low = brightness * (1 - saturation);
-    const falling = brightness * (1 - fraction * saturation);
-    const rising = brightness * (1 - (1 - fraction) * saturation);
-
-    switch (sector % 6) {
-      case 0:
-        return { r: brightness, g: rising, b: low };
-      case 1:
-        return { r: falling, g: brightness, b: low };
-      case 2:
-        return { r: low, g: brightness, b: rising };
-      case 3:
-        return { r: low, g: falling, b: brightness };
-      case 4:
-        return { r: rising, g: low, b: brightness };
-      case 5:
-        return { r: brightness, g: low, b: falling };
-      default:
-        return { r: brightness, g: rising, b: low };
-    }
+    const hex = getComputedStyle(document.documentElement)
+      .getPropertyValue('--primary')
+      .trim();
+    const [red, green, blue] = [1, 3, 5].map(
+      (start) => (parseInt(hex.slice(start, start + 2), 16) / 255) * 0.15
+    );
+    return { r: red, g: green, b: blue };
   }
 
   function wrap(value: number, min: number, max: number): number {

@@ -1,6 +1,11 @@
 'use client';
 
+import { ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
+import { Button, ButtonLink } from '@/components/ui/button';
+import { Eyebrow } from '@/components/ui/eyebrow';
+import { Section } from '@/components/ui/section';
+import { TextLink } from '@/components/ui/text-link';
 import { track, type SocialPlatform } from '@/lib/analytics';
 import TRACK_EVENTS from '@/utils/constants/track.constant';
 import { PROFILE } from '@/utils/constants/profile.constant';
@@ -16,12 +21,12 @@ export default function Contact() {
     PROFILE.linkedin
       ? {
           href: PROFILE.linkedin,
-          label: 'LinkedIn ↗',
+          label: 'LinkedIn',
           platform: 'linkedin' as const,
         }
       : null,
     PROFILE.github
-      ? { href: PROFILE.github, label: 'GitHub ↗', platform: 'github' as const }
+      ? { href: PROFILE.github, label: 'GitHub', platform: 'github' as const }
       : null,
   ].filter((link) => link !== null);
 
@@ -41,51 +46,45 @@ export default function Contact() {
   }
 
   return (
-    <section className="contact-section" id="contacto">
-      <div className="contact-block reveal">
+    <Section id="contacto">
+      <div className="reveal grid gap-8 py-6 md:py-12 lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-12">
         <div>
-          <span className="section-kicker mono">05 / CONTACTO</span>
-          <h2>
-            Construyamos algo <span>que conecte.</span>
+          <Eyebrow highlighted className="mb-4 block">
+            05 / CONTACTO
+          </Eyebrow>
+          <h2 className="text-5xl font-bold">
+            Construyamos algo{' '}
+            <span className="text-primary-text">que conecte.</span>
           </h2>
         </div>
-        <div className="contact-side">
-          <p>
+        <div>
+          <p className="text-foreground-secondary">
             Busco proyectos freelance o sumarme a una consultora como Full Stack
             Developer o Tech Lead. Remoto, híbrido o presencial (me puedo
             reubicar). Escribime.
           </p>
-          <div className="contact-actions" id="contactActions">
-            {PROFILE.email ? (
-              <>
-                <a
-                  className="button primary"
-                  id="emailLink"
-                  href={`mailto:${PROFILE.email}`}
-                  onClick={() =>
-                    track(TRACK_EVENTS.CONTACT_CLICK, {
-                      contact_method: 'email_link',
-                      cta_location: 'contact',
-                    })
-                  }
-                >
-                  Hablemos <span className="arrow">↗</span>
-                </a>
-                <button
-                  className="button"
-                  id="copyEmail"
-                  type="button"
-                  onClick={copyEmail}
-                >
-                  {copied ? 'Copiado' : 'Copiar email'}
-                </button>
-              </>
-            ) : null}
-          </div>
+          {PROFILE.email ? (
+            <div className="mt-6 flex flex-wrap gap-3">
+              <ButtonLink
+                href={`mailto:${PROFILE.email}`}
+                onClick={() =>
+                  track(TRACK_EVENTS.CONTACT_CLICK, {
+                    contact_method: 'email_link',
+                    cta_location: 'contact',
+                  })
+                }
+              >
+                Hablemos <ArrowUpRight aria-hidden="true" size={18} />
+              </ButtonLink>
+              <Button variant="secondary" onClick={copyEmail}>
+                {copied ? 'Copiado' : 'Copiar email'}
+              </Button>
+            </div>
+          ) : null}
           {socialLinks.length > 0 ? (
-            <div className="contact-links" id="socialLinks">
+            <div className="mt-4 flex flex-wrap gap-6">
               {socialLinks.map((link) => (
-                <a
+                <TextLink
                   key={link.href}
                   href={link.href}
                   target="_blank"
@@ -97,13 +96,13 @@ export default function Contact() {
                     })
                   }
                 >
-                  {link.label}
-                </a>
+                  {link.label} <ArrowUpRight aria-hidden="true" size={16} />
+                </TextLink>
               ))}
             </div>
           ) : null}
         </div>
       </div>
-    </section>
+    </Section>
   );
 }
