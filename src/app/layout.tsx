@@ -93,7 +93,6 @@ export const metadata: Metadata = {
     telephone: false,
   },
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
     ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
       ? {
           other: {
