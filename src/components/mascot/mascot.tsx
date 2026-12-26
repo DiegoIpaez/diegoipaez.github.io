@@ -3,18 +3,25 @@
 import { X } from 'lucide-react';
 import { useEffect, useRef, type RefObject } from 'react';
 import { Button } from '@/components/ui/button';
+import { useMediaQuery } from '@/hooks/use-media-query';
+import { cn } from '@/lib/utils';
 import { useTerminalStore } from '@/stores/terminal.store';
 import { FRAMES } from './constants/frames.constant';
 import type { MascotState } from './constants/states.constant';
 import { PixelSprite } from './pixel-sprite';
 import { useActiveState } from './hooks/use-active-state';
 import { useFrames } from './hooks/use-frames';
+import { useOverActions } from './hooks/use-over-actions';
 import { useTip } from './hooks/use-tip';
+
+/** Same breakpoint as the `max-md:` variant. */
+const MOBILE_QUERY = 'not all and (min-width: 48rem)';
 
 /** Pixel art penguin. Its colors are the `--mascot-*` tokens in `globals.css`. */
 export default function Mascot() {
   const sentinelRef = useRef<HTMLDivElement>(null);
   const state = useActiveState(sentinelRef);
+  const overActions = useOverActions();
   const terminalOpen = useTerminalStore((store) => store.open);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const wasOpenRef = useRef(false);
@@ -30,24 +37,35 @@ export default function Mascot() {
   return (
     <>
       <div ref={sentinelRef} className="-mt-px h-px" aria-hidden="true" />
-      {terminalOpen ? null : <Penguin state={state} buttonRef={buttonRef} />}
+      {terminalOpen ? null : (
+        <Penguin
+          state={state}
+          overActions={overActions}
+          buttonRef={buttonRef}
+        />
+      )}
     </>
   );
 }
 
 type PenguinProps = {
   state: MascotState;
+  overActions: boolean;
   buttonRef: RefObject<HTMLButtonElement | null>;
 };
 
-function Penguin({ state, buttonRef }: PenguinProps) {
+function Penguin({ state, overActions, buttonRef }: PenguinProps) {
   const frame = useFrames(state);
-  const { tip, close } = useTip(state);
+  const hidden = useMediaQuery(MOBILE_QUERY) && overActions;
+  const { tip, close } = useTip(state, hidden);
   const setTerminalOpen = useTerminalStore((store) => store.setOpen);
 
   return (
     <div
-      className="pointer-events-none fixed right-[max(16px,env(safe-area-inset-right,0px))] bottom-[calc(84px+env(safe-area-inset-bottom,0px))] z-(--z-floating) md:bottom-[max(16px,env(safe-area-inset-bottom,0px))]"
+      className={cn(
+        'pointer-events-none fixed right-[max(16px,env(safe-area-inset-right,0px))] bottom-[calc(84px+env(safe-area-inset-bottom,0px))] z-(--z-floating) md:bottom-[max(16px,env(safe-area-inset-bottom,0px))]',
+        overActions && 'max-md:hidden'
+      )}
       data-state={state}
       data-frame={frame}
     >
