@@ -251,7 +251,7 @@ function SystemMap({
             className="group cursor-pointer"
             role="button"
             tabIndex={0}
-            aria-label={label}
+            aria-label={`${text}: ${label}`}
             onClick={() => onActivate(key)}
             onKeyDown={(event) => {
               if (event.key === 'Enter' || event.key === ' ') {
