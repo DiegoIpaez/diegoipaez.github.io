@@ -48,7 +48,7 @@ export function renderOgImage() {
           color: COLORS.secondary,
         }}
       >
-        <span>Portfolio / {new Date().getFullYear()}</span>
+        <span>Portfolio</span>
         <span style={{ color: COLORS.primary }}>
           {SITE_URL.replace(/^https?:\/\//, '')}
         </span>

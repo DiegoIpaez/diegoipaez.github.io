@@ -2,14 +2,15 @@ import type { Metadata } from 'next';
 import Dock from '@/components/dock';
 import Footer from '@/components/footer';
 import ScrollProgress from '@/components/scroll-progress';
+import StructuredData from '@/components/structured-data';
 import FluidCursor from '@/components/fluid-cursor';
 import Mascot from '@/components/mascot/mascot';
 import Terminal from '@/components/terminal/terminal';
 
 export const metadata: Metadata = {
-  title: 'Diego Paez — Full Stack Developer & Tech Lead',
+  title: { absolute: 'Diego Paez — Full Stack Developer & Tech Lead' },
   description:
-    'Diego Paez — Full Stack Developer y Tech Lead. Casi 5 años construyendo productos web, mobile y de IA. Liderazgo técnico, arquitectura y desarrollo.',
+    'Diego Paez — Full Stack Developer y Tech Lead. Más de 4 años construyendo productos web, mobile y de IA. Liderazgo técnico, arquitectura y desarrollo.',
 };
 
 export default function LayoutHome({
@@ -19,6 +20,7 @@ export default function LayoutHome({
 }) {
   return (
     <>
+      <StructuredData />
       <FluidCursor />
       <ScrollProgress />
       <Dock />
