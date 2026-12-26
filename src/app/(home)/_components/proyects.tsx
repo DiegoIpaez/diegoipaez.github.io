@@ -1,10 +1,21 @@
+import { ArrowUpRight } from 'lucide-react';
 import { BadgeList } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 import { Eyebrow } from '@/components/ui/eyebrow';
 import { Section, SectionHeader } from '@/components/ui/section';
+import { TextLink } from '@/components/ui/text-link';
+
+type Project = {
+  id: string;
+  category: string;
+  title: string;
+  description: string;
+  stack: string[];
+  repoUrl?: string;
+};
 
 /** `id` is sent to analytics, see `docs/analytics.md`. */
-const PROJECTS = [
+const PROJECTS: Project[] = [
   {
     id: 'industrial_operations',
     category: 'INDUSTRIAL SYSTEMS',
@@ -36,6 +47,24 @@ const PROJECTS = [
     description:
       'Aplicaciones para Google Play y App Store con notificaciones, funciones nativas del dispositivo y Firebase.',
     stack: ['Ionic', 'Angular', 'Capacitor', 'Firebase', 'Expo'],
+  },
+  {
+    id: 'pr_review_pulse',
+    category: 'OPEN SOURCE',
+    title: 'PR Review Pulse',
+    description:
+      'Dashboard de métricas de Pull Requests en tiempo real mediante webhooks de GitHub: tiempos de review, tasa de merge y ciclo de vida de los PRs.',
+    stack: ['Next.js', 'React Query', 'Tailwind CSS', 'Bun'],
+    repoUrl: 'https://github.com/DiegoIpaez/pr-review-pulse',
+  },
+  {
+    id: 'nba_analytics',
+    category: 'DATA ENGINEERING',
+    title: 'NBA Analytics Lakehouse',
+    description:
+      'Arquitectura lakehouse con ETL automatizado hacia un data warehouse en PostgreSQL, modelado con dbt, orquestación con Airflow y dashboards en Superset.',
+    stack: ['Python', 'PostgreSQL', 'dbt', 'Airflow', 'Superset', 'Docker'],
+    repoUrl: 'https://github.com/DiegoIpaez/nba-analytics-lakehouse',
   },
 ];
 
@@ -72,6 +101,17 @@ export default function Proyects() {
               {project.description}
             </p>
             <BadgeList items={project.stack} className="mt-auto" />
+            {project.repoUrl ? (
+              <TextLink
+                href={project.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Ver código de ${project.title} en GitHub`}
+                className="mt-4 self-start"
+              >
+                Ver código <ArrowUpRight aria-hidden="true" size={16} />
+              </TextLink>
+            ) : null}
           </Card>
         ))}
       </div>
