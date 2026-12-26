@@ -17,7 +17,13 @@ export default function useFluidCursor(
 
     if (reducedMotion.matches || touchFirst) return;
 
-    const stopFluidCursor = startFluidCursor(canvas);
+    let stopFluidCursor: (() => void) | undefined;
+    try {
+      stopFluidCursor = startFluidCursor(canvas);
+    } catch {
+      return;
+    }
+
     const handleMotionPreferenceChange = (event: MediaQueryListEvent) => {
       if (event.matches) stopFluidCursor?.();
     };

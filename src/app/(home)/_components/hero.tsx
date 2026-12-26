@@ -154,7 +154,7 @@ export default function Hero({ onSelectCapability }: Props) {
           sistemas web, móviles y de inteligencia artificial para clientes de
           distintas industrias.
         </p>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-8 flex flex-wrap gap-3" data-mascot-avoid>
           <ButtonLink
             href="#experiencia"
             onClick={() =>
@@ -251,7 +251,7 @@ function SystemMap({
             className="group cursor-pointer"
             role="button"
             tabIndex={0}
-            aria-label={label}
+            aria-label={`${text}: ${label}`}
             onClick={() => onActivate(key)}
             onKeyDown={(event) => {
               if (event.key === 'Enter' || event.key === ' ') {

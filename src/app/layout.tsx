@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     username: 'DiegoIpaez',
     images: [
       {
-        url: '/assets/images/seo/og-image.png',
+        url: '/assets/images/seo/og-card.png',
         width: 1200,
         height: 630,
         alt: SEO.title,
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: SEO.title,
     description: SEO.description,
-    images: ['/assets/images/seo/og-image.png'],
+    images: ['/assets/images/seo/og-card.png'],
   },
   robots: {
     index: true,

@@ -12,8 +12,14 @@ function isTyping(): boolean {
   return focused.matches('input, textarea') || focused.isContentEditable;
 }
 
-/** Shows the state's tip after a delay, at most once per session. */
-export function useTip(state: MascotState): {
+/**
+ * Shows the state's tip after a delay, at most once per session. While
+ * `paused`, the delay does not start.
+ */
+export function useTip(
+  state: MascotState,
+  paused: boolean
+): {
   tip: string | null;
   close: () => void;
 } {
@@ -24,6 +30,7 @@ export function useTip(state: MascotState): {
   const close = useCallback(() => setShown(null), []);
 
   useEffect(() => {
+    if (paused) return;
     const showTip = () => {
       const tip = getTip(state, window.matchMedia(TOUCH_QUERY).matches);
       const { seen, markSeen } = useTipsStore.getState();
@@ -37,7 +44,7 @@ export function useTip(state: MascotState): {
       clearTimeout(timer);
       setShown(null);
     };
-  }, [state]);
+  }, [state, paused]);
 
   return { tip: shown?.state === state ? shown.tip : null, close };
 }
